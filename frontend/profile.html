@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Candidate Profile — Skill2Job AI (Demo Mode)</title>
+  <meta
+    name="description"
+    content="View and edit your candidate profile, technical skills, certifications, experience, and career interests."
+  />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons (CDN) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Shared Project Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       AUTHENTICATED APP SHELL (.app-shell from dashboard.css)
+       Shared sidebar, mobile backdrop, sticky topbar, and main workspace
+       ===================================================================== -->
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside id="appSidebar" class="app-sidebar" aria-label="Application navigation">
+      <div class="sidebar-brand">
+        <a href="index.html" class="brand-link">
+          <img
+            src="assets/images/logo-mark.svg"
+            alt="Skill2Job AI Logo"
+            class="brand-logo-img"
+          />
+          <span>Skill2Job <span class="brand-badge">Demo</span></span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Workspace</div>
+        <a href="dashboard.html" class="sidebar-link">
+          <i class="bi bi-grid-1x2"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="recommendations.html" class="sidebar-link">
+          <i class="bi bi-briefcase"></i>
+          <span>Job Recommendations</span>
+        </a>
+        <a href="skill-gap.html" class="sidebar-link">
+          <i class="bi bi-bar-chart-steps"></i>
+          <span>Skill-Gap Analysis</span>
+        </a>
+
+        <div class="sidebar-section-label">Assessments</div>
+        <a href="mock-test.html" class="sidebar-link">
+          <i class="bi bi-stopwatch"></i>
+          <span>Mock Test</span>
+        </a>
+        <a href="results.html" class="sidebar-link">
+          <i class="bi bi-clipboard2-data"></i>
+          <span>Test Results</span>
+        </a>
+
+        <div class="sidebar-section-label">Account</div>
+        <a href="profile.html" class="sidebar-link">
+          <i class="bi bi-person-badge"></i>
+          <span>Candidate Profile</span>
+        </a>
+        <a href="index.html" class="sidebar-link">
+          <i class="bi bi-house-door"></i>
+          <span>Landing Page</span>
+        </a>
+        <button
+          type="button"
+          class="sidebar-link w-100 border-0 bg-transparent text-start"
+          data-action="logout"
+        >
+          <i class="bi bi-box-arrow-left text-danger"></i>
+          <span class="text-danger">Sign Out</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar User Mini-Card (populated automatically by main.js) -->
+      <div class="sidebar-footer">
+        <div class="sidebar-user-card">
+          <span id="sidebarUserAvatar" class="user-avatar" aria-hidden="true">SK</span>
+          <div class="min-w-0">
+            <div id="sidebarUserName" class="fw-bold text-dark small text-truncate">Candidate</div>
+            <div id="sidebarUserRole" class="text-muted-custom text-truncate" style="font-size: 0.74rem;">
+              Python Developer
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="app-main">
+      <!-- Sticky Topbar -->
+      <header class="app-topbar">
+        <div class="d-flex align-items-center gap-3 min-w-0">
+          <button
+            type="button"
+            id="sidebarToggleBtn"
+            class="sidebar-toggle-btn"
+            aria-label="Open navigation menu"
+            aria-controls="appSidebar"
+            aria-expanded="false"
+          >
+            <i class="bi bi-list"></i>
+          </button>
+          <div class="min-w-0">
+            <h1 class="topbar-title text-truncate">Candidate Profile</h1>
+            <p class="topbar-subtitle">Manage your skills, education, certifications, and career interests</p>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+          <span class="demo-pill d-none d-sm-inline-flex">
+            <i class="bi bi-database"></i> Local Demo Storage
+          </span>
+          <button type="button" id="topEditProfileBtn" class="btn btn-brand btn-sm">
+            <i class="bi bi-pencil-square"></i>
+            Edit Profile
+          </button>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="app-content">
+        <!-- Demo Mode Transparency Banner -->
+        <div class="demo-banner mb-4" role="note">
+          <div class="d-flex align-items-start align-items-sm-center gap-2">
+            <i class="bi bi-info-circle-fill flex-shrink-0"></i>
+            <span>
+              <strong>Demo Mode Storage:</strong> Profile changes are saved only in your browser’s
+              <code>localStorage</code>. Connecting to the team’s Flask database API will happen in a future stage.
+            </span>
+          </div>
+          <span class="demo-pill">
+            <i class="bi bi-flask"></i> Demo Only
+          </span>
+        </div>
+
+        <!-- Inline Status Alert (populated by js/profile.js) -->
+        <div id="profileAlert" class="alert d-none small mb-4" role="alert" aria-live="polite"></div>
+
+        <!-- Profile Hero Summary Card -->
+        <section class="surface-card p-4 mb-4 animate-fade-up" aria-label="Candidate profile summary">
+          <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-4">
+            <div class="d-flex align-items-center gap-3 min-w-0">
+              <div id="profileAvatar" class="user-avatar user-avatar-lg" aria-hidden="true">SK</div>
+              <div class="min-w-0">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                  <h2 id="summaryFullName" class="h4 mb-0 text-truncate">Shanthi Kumar</h2>
+                  <span id="profileModeBadge" class="badge rounded-pill bg-primary-subtle text-primary border">
+                    View Mode
+                  </span>
+                </div>
+                <p id="summarySubtitle" class="text-muted-custom small mb-2">
+                  B.Tech Computer Science &amp; Engineering • Anna University
+                </p>
+                <div class="d-flex flex-wrap gap-3 small text-muted-custom">
+                  <span><i class="bi bi-envelope me-1 text-primary"></i><span id="summaryEmail">shanthi.demo@example.com</span></span>
+                  <span><i class="bi bi-mortarboard me-1" style="color: var(--secondary);"></i>Class of <span id="summaryGradYear">Not set</span></span>
+                  <span><i class="bi bi-compass me-1 text-success"></i><span id="summaryTargetRole">Python Developer</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 flex-shrink-0">
+              <a href="recommendations.html" class="btn btn-soft-primary btn-sm">
+                <i class="bi bi-briefcase"></i> View Matches
+              </a>
+              <a href="skill-gap.html" class="btn btn-soft-purple btn-sm">
+                <i class="bi bi-bar-chart-steps"></i> Check Skill Gaps
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Two-Column Workspace: Left Details/Form | Right Completeness Card -->
+        <div class="row g-4">
+          <!-- LEFT COLUMN: Profile Details & Editable Form -->
+          <div class="col-lg-8">
+            <form id="profileForm" novalidate>
+              <!-- Card 1: Personal & Academic Information -->
+              <section class="surface-card mb-4">
+                <div class="card-header-clean">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="stat-icon stat-icon-blue" style="width: 36px; height: 36px; font-size: 1rem;">
+                      <i class="bi bi-person-lines-fill"></i>
+                    </span>
+                    <div>
+                      <h3 class="h6 mb-0">Personal &amp; Academic Information</h3>
+                      <small class="text-muted-custom">Aligned with the Candidate Profiles schema</small>
+                    </div>
+                  </div>
+                  <div id="editActionsTop" class="d-none d-flex gap-2">
+                    <button type="button" id="cancelProfileBtn" class="btn btn-outline-brand btn-sm">
+                      Cancel
+                    </button>
+                    <button type="submit" class="btn btn-brand btn-sm">
+                      <i class="bi bi-check2-circle"></i> Save Changes
+                    </button>
+                  </div>
+                </div>
+
+                <div class="card-body-clean">
+                  <div class="row g-3">
+                    <!-- Full Name -->
+                    <div class="col-md-6">
+                      <label for="fullName" class="form-label">Full Name <span class="text-danger">*</span></label>
+                      <input
+                        type="text"
+                        id="fullName"
+                        class="form-control profile-input"
+                        placeholder="e.g., Shanthi Kumar"
+                        disabled
+                        required
+                      />
+                      <div class="invalid-feedback" id="fullNameError"></div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="col-md-6">
+                      <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
+                      <input
+                        type="email"
+                        id="email"
+                        class="form-control profile-input"
+                        placeholder="you@example.com"
+                        disabled
+                        required
+                      />
+                      <div class="invalid-feedback" id="emailError"></div>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="col-md-6">
+                      <label for="education" class="form-label">Education <span class="text-danger">*</span></label>
+                      <input
+                        type="text"
+                        id="education"
+                        class="form-control profile-input"
+                        placeholder="e.g., B.Tech Computer Science & Engineering"
+                        disabled
+                        required
+                      />
+                      <div class="invalid-feedback" id="educationError"></div>
+                    </div>
+
+                    <!-- College Name -->
+                    <div class="col-md-6">
+                      <label for="college" class="form-label">College / University <span class="text-danger">*</span></label>
+                      <input
+                        type="text"
+                        id="college"
+                        class="form-control profile-input"
+                        placeholder="e.g., Anna University"
+                        disabled
+                        required
+                      />
+                      <div class="invalid-feedback" id="collegeError"></div>
+                    </div>
+
+                    <!-- Graduation Year -->
+                    <div class="col-md-6">
+                      <label for="graduationYear" class="form-label">Graduation Year <span class="text-danger">*</span></label>
+                      <input
+                        type="number"
+                        id="graduationYear"
+                        class="form-control profile-input"
+                        placeholder="e.g., 2026"
+                        min="1990"
+                        max="2035"
+                        disabled
+                        required
+                      />
+                      <div class="invalid-feedback" id="graduationYearError"></div>
+                    </div>
+
+                    <!-- Target Job Role -->
+                    <div class="col-md-6">
+                      <label for="targetRole" class="form-label">Primary Target Role</label>
+                      <select id="targetRole" class="form-select profile-input" disabled>
+                        <option value="Python Developer">Python Developer</option>
+                        <option value="Data Analyst">Data Analyst</option>
+                        <option value="Web Developer">Web Developer</option>
+                        <option value="Junior ML Engineer">Junior ML Engineer</option>
+                        <option value="Full Stack Developer">Full Stack Developer</option>
+                        <option value="Business Intelligence Associate">Business Intelligence Associate</option>
+                      </select>
+                    </div>
+
+                    <!-- Experience / Projects -->
+                    <div class="col-12">
+                      <label for="experience" class="form-label">Experience / Academic Projects <span class="text-danger">*</span></label>
+                      <textarea
+                        id="experience"
+                        rows="3"
+                        class="form-control profile-input"
+                        placeholder="Describe internships, freelance work, or academic projects..."
+                        disabled
+                        required
+                      ></textarea>
+                      <div class="invalid-feedback" id="experienceError"></div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Card 2: Technical Skills Tags -->
+              <section class="surface-card mb-4">
+                <div class="card-header-clean">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="stat-icon stat-icon-purple" style="width: 36px; height: 36px; font-size: 1rem;">
+                      <i class="bi bi-code-square"></i>
+                    </span>
+                    <div>
+                      <h3 class="h6 mb-0">Technical Skills <span class="text-danger">*</span></h3>
+                      <small class="text-muted-custom">Used in demo skill matching &amp; skill-gap analysis</small>
+                    </div>
+                  </div>
+                  <span id="techSkillsBadge" class="match-badge match-medium">0 Skills</span>
+                </div>
+
+                <div class="card-body-clean">
+                  <div id="techSkillsContainer" class="d-flex flex-wrap gap-2 mb-3"></div>
+                  <div id="techSkillError" class="text-danger small mb-2 d-none"></div>
+
+                  <!-- Add Skill Controls (enabled in Edit Mode) -->
+                  <div id="techSkillControls" class="d-none">
+                    <div class="input-group">
+                      <label for="newSkillInput" class="visually-hidden">Add a technical skill</label>
+                      <input
+                        type="text"
+                        id="newSkillInput"
+                        class="form-control"
+                        placeholder="Type a skill (e.g., Flask, Docker, Power BI)"
+                        maxlength="40"
+                      />
+                      <button type="button" id="addSkillBtn" class="btn btn-soft-primary">
+                        <i class="bi bi-plus-lg"></i> Add Skill
+                      </button>
+                    </div>
+                    <div class="form-helper">Press Enter or click Add Skill. Duplicate or empty skills are prevented.</div>
+                  </div>
+                  <div id="techSkillHint" class="small text-muted-custom">
+                    Click <strong>Edit Profile</strong> to add or remove technical skills.
+                  </div>
+                </div>
+              </section>
+
+              <!-- Card 3: Certifications Tags -->
+              <section class="surface-card mb-4">
+                <div class="card-header-clean">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="stat-icon stat-icon-green" style="width: 36px; height: 36px; font-size: 1rem;">
+                      <i class="bi bi-patch-check"></i>
+                    </span>
+                    <div>
+                      <h3 class="h6 mb-0">Certifications</h3>
+                      <small class="text-muted-custom">Courses, verified badges, or workshops</small>
+                    </div>
+                  </div>
+                  <span id="certsBadge" class="match-badge match-high">0 Added</span>
+                </div>
+
+                <div class="card-body-clean">
+                  <div id="certificationsContainer" class="d-flex flex-wrap gap-2 mb-3"></div>
+                  <div id="certError" class="text-danger small mb-2 d-none"></div>
+
+                  <!-- Add Certification Controls (enabled in Edit Mode) -->
+                  <div id="certControls" class="d-none">
+                    <div class="input-group">
+                      <label for="newCertInput" class="visually-hidden">Add a certification</label>
+                      <input
+                        type="text"
+                        id="newCertInput"
+                        class="form-control"
+                        placeholder="e.g., Google Data Analytics — Coursera"
+                        maxlength="80"
+                      />
+                      <button type="button" id="addCertBtn" class="btn btn-soft-primary">
+                        <i class="bi bi-plus-lg"></i> Add
+                      </button>
+                    </div>
+                    <div class="form-helper">Press Enter or click Add. Empty or duplicate entries are blocked.</div>
+                  </div>
+                  <div id="certHint" class="small text-muted-custom">
+                    Click <strong>Edit Profile</strong> to add or remove certifications.
+                  </div>
+                </div>
+              </section>
+
+              <!-- Card 4: Career Interests Tags -->
+              <section class="surface-card mb-4">
+                <div class="card-header-clean">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="stat-icon stat-icon-amber" style="width: 36px; height: 36px; font-size: 1rem;">
+                      <i class="bi bi-compass"></i>
+                    </span>
+                    <div>
+                      <h3 class="h6 mb-0">Career Interests</h3>
+                      <small class="text-muted-custom">Roles, domains, or tracks you want to explore</small>
+                    </div>
+                  </div>
+                  <span id="interestsBadge" class="match-badge match-low">0 Added</span>
+                </div>
+
+                <div class="card-body-clean">
+                  <div id="interestsContainer" class="d-flex flex-wrap gap-2 mb-3"></div>
+                  <div id="interestError" class="text-danger small mb-2 d-none"></div>
+
+                  <!-- Add Career Interest Controls (enabled in Edit Mode) -->
+                  <div id="interestControls" class="d-none">
+                    <div class="input-group mb-2">
+                      <label for="newInterestInput" class="visually-hidden">Add a career interest</label>
+                      <input
+                        type="text"
+                        id="newInterestInput"
+                        class="form-control"
+                        placeholder="e.g., Backend Development, Data Science"
+                        maxlength="50"
+                      />
+                      <button type="button" id="addInterestBtn" class="btn btn-soft-primary">
+                        <i class="bi bi-plus-lg"></i> Add
+                      </button>
+                    </div>
+                    <div class="d-flex flex-wrap gap-1 align-items-center">
+                      <small class="text-muted-custom me-1">Quick add:</small>
+                      <button type="button" class="filter-pill py-1 px-2 small quick-interest-btn" data-interest="Backend Development">Backend Dev</button>
+                      <button type="button" class="filter-pill py-1 px-2 small quick-interest-btn" data-interest="Data Analytics">Data Analytics</button>
+                      <button type="button" class="filter-pill py-1 px-2 small quick-interest-btn" data-interest="Machine Learning">ML / AI</button>
+                      <button type="button" class="filter-pill py-1 px-2 small quick-interest-btn" data-interest="Web Development">Web Dev</button>
+                    </div>
+                  </div>
+                  <div id="interestHint" class="small text-muted-custom">
+                    Click <strong>Edit Profile</strong> to add or remove career interests.
+                  </div>
+                </div>
+              </section>
+
+              <!-- Sticky Bottom Form Actions (visible in Edit Mode) -->
+              <div id="editActionsBottom" class="surface-card p-3 mb-4 d-none">
+                <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2">
+                  <span class="small text-muted-custom">
+                    <i class="bi bi-pencil me-1 text-primary"></i>
+                    Editing demo profile — click <strong>Save Changes</strong> to persist in <code>localStorage</code>.
+                  </span>
+                  <div class="d-flex gap-2">
+                    <button type="button" id="cancelProfileBtnBottom" class="btn btn-outline-brand btn-sm btn-mobile-full">
+                      Cancel
+                    </button>
+                    <button type="submit" class="btn btn-brand btn-sm btn-mobile-full">
+                      <i class="bi bi-check2-circle"></i> Save Changes
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- RIGHT COLUMN: Profile Completeness Breakdown & Quick Stats -->
+          <div class="col-lg-4">
+            <!-- Profile Completeness Card -->
+            <section class="surface-card mb-4" aria-label="Profile completeness score">
+              <div class="card-header-clean">
+                <h3 class="h6 mb-0">Profile Completeness</h3>
+                <span id="completenessPercentBadge" class="match-badge match-medium">0%</span>
+              </div>
+              <div class="card-body-clean">
+                <div class="d-flex justify-content-between small mb-2">
+                  <span class="text-muted-custom">Weighted completion score</span>
+                  <strong id="completenessFraction">0 / 9 fields</strong>
+                </div>
+                <div class="progress progress-modern mb-3" role="progressbar" aria-label="Profile completeness progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                  <div id="completenessBar" class="progress-bar" style="width: 0%;"></div>
+                </div>
+
+                <p class="small text-muted-custom mb-3">
+                  Technical skills carry <strong>20%</strong> weight because they drive job matching.
+                  Each of the other 8 fields contributes <strong>10%</strong> (total 100%).
+                </p>
+
+                <!-- Dynamic Checklist -->
+                <ul id="completenessChecklist" class="list-unstyled d-flex flex-column gap-2 mb-0 small"></ul>
+              </div>
+            </section>
+
+            <!-- Soft Skills Snapshot (preserved from Stage 4 registration) -->
+            <section class="surface-card mb-4">
+              <div class="card-header-clean">
+                <h3 class="h6 mb-0">Soft Skills Snapshot</h3>
+                <span id="softSkillsCount" class="text-muted-custom small">0</span>
+              </div>
+              <div class="card-body-clean">
+                <div id="softSkillsContainer" class="d-flex flex-wrap gap-2"></div>
+              </div>
+            </section>
+
+            <!-- Demo Data Info Card -->
+            <section class="surface-card p-4 bg-brand-soft border-0">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-hdd-stack text-primary fs-5"></i>
+                <h3 class="h6 mb-0">Local Demo Profile Note</h3>
+              </div>
+              <p class="small text-muted-custom mb-3">
+                Updates immediately affect demo skill-overlap scores across
+                <strong>Dashboard</strong>, <strong>Job Recommendations</strong>, and
+                <strong>Skill-Gap Analysis</strong>.
+              </p>
+              <a href="dashboard.html" class="btn btn-outline-brand btn-sm w-100">
+                <i class="bi bi-grid-1x2"></i> Back to Dashboard
+              </a>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Shared API Layer & Utilities -->
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <!-- Stage 5: Profile Page Logic -->
+  <script src="js/profile.js"></script>
+</body>
+</html>

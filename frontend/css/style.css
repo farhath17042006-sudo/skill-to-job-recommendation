@@ -1,0 +1,678 @@
+/* ==========================================================================
+   Skill2Job AI — Global Design System & Common Styles (style.css)
+   --------------------------------------------------------------------------
+   This file defines the shared visual identity used across all 9 pages:
+   - CSS Custom Properties (Design Tokens) for colors, fonts, spacing, shadows
+   - Typography and base resets
+   - Buttons, badges, cards, forms, and demo-mode banner
+   - Landing page navbar, hero, sections, and footer
+   - Split-screen authentication layout (Login & Register)
+   - Subtle, accessible animations and focus states
+   ========================================================================== */
+
+/* ---------- 1. Design Tokens (:root CSS Variables) ---------- */
+:root {
+  /* Brand Palette: Blue + Purple + White */
+  --primary: #2563EB;
+  --primary-dark: #1D4ED8;
+  --primary-light: #DBEAFE;
+  --primary-50: #EFF6FF;
+
+  --secondary: #7C3AED;
+  --secondary-dark: #6D28D9;
+  --secondary-light: #EDE9FE;
+  --secondary-50: #F5F3FF;
+
+  --brand-gradient: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+  --brand-gradient-soft: linear-gradient(135deg, #EFF6FF 0%, #F5F3FF 100%);
+  --brand-gradient-dark: linear-gradient(135deg, #0F172A 0%, #1E1B4B 55%, #312E81 100%);
+
+  /* Neutrals */
+  --bg-page: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --border-color: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  --text-heading: #0F172A;
+  --text-body: #334155;
+  --text-muted: #64748B;
+  --text-light: #94A3B8;
+
+  /* Semantic Status Colors */
+  --success: #059669;
+  --success-bg: #ECFDF5;
+  --success-border: #A7F3D0;
+
+  --warning: #D97706;
+  --warning-bg: #FFFBEB;
+  --warning-border: #FDE68A;
+
+  --danger: #DC2626;
+  --danger-bg: #FEF2F2;
+  --danger-border: #FECACA;
+
+  --info: #0284C7;
+  --info-bg: #F0F9FF;
+  --info-border: #BAE6FD;
+
+  /* Typography */
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Layout & Spacing */
+  --sidebar-width: 264px;
+  --topbar-height: 72px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Elevation Shadows */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+  --shadow-lg: 0 16px 40px rgba(37, 99, 235, 0.12);
+  --shadow-brand: 0 10px 24px -6px rgba(37, 99, 235, 0.35);
+
+  /* Motion */
+  --transition-fast: 160ms ease;
+  --transition-base: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- 2. Base Reset & Typography ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--text-body);
+  background-color: var(--bg-page);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6,
+.font-heading {
+  font-family: var(--font-heading);
+  color: var(--text-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--primary-dark);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Accessible keyboard focus outline */
+:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 2px;
+}
+
+/* Gradient utility text */
+.text-gradient {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-muted-custom {
+  color: var(--text-muted);
+}
+
+.bg-brand-soft {
+  background: var(--brand-gradient-soft);
+}
+
+/* ---------- 3. Brand Wordmark ---------- */
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--text-heading);
+  letter-spacing: -0.025em;
+}
+
+.brand-link:hover {
+  color: var(--text-heading);
+}
+
+.brand-logo-img {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+}
+
+.brand-badge {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.16rem 0.45rem;
+  border-radius: var(--radius-pill);
+  background: var(--secondary-light);
+  color: var(--secondary);
+  vertical-align: middle;
+}
+
+/* ---------- 4. Buttons ---------- */
+.btn {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  padding: 0.625rem 1.25rem;
+  font-size: 0.925rem;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+    background-color var(--transition-fast), border-color var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-brand {
+  background: var(--brand-gradient);
+  color: #FFFFFF;
+  border: none;
+  box-shadow: var(--shadow-brand);
+}
+
+.btn-brand:hover,
+.btn-brand:focus {
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -6px rgba(124, 58, 237, 0.4);
+}
+
+.btn-outline-brand {
+  background: var(--bg-surface);
+  color: var(--primary);
+  border: 1.5px solid var(--border-strong);
+}
+
+.btn-outline-brand:hover,
+.btn-outline-brand:focus {
+  background: var(--primary-50);
+  color: var(--primary-dark);
+  border-color: var(--primary);
+}
+
+.btn-soft-primary {
+  background: var(--primary-50);
+  color: var(--primary);
+  border: 1px solid var(--primary-light);
+}
+
+.btn-soft-primary:hover {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}
+
+.btn-soft-purple {
+  background: var(--secondary-50);
+  color: var(--secondary);
+  border: 1px solid var(--secondary-light);
+}
+
+.btn-soft-purple:hover {
+  background: var(--secondary-light);
+  color: var(--secondary-dark);
+}
+
+.btn-soft-danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
+}
+
+.btn-soft-danger:hover {
+  background: #FEE2E2;
+  color: #B91C1C;
+}
+
+.btn-lg {
+  padding: 0.85rem 1.75rem;
+  font-size: 1rem;
+  border-radius: var(--radius-md);
+}
+
+.btn-sm {
+  padding: 0.42rem 0.85rem;
+  font-size: 0.84rem;
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- 5. Cards & Surfaces ---------- */
+.surface-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  transition: box-shadow var(--transition-base), border-color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.surface-card-hover:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.card-header-clean {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.card-body-clean {
+  padding: 1.5rem;
+}
+
+/* ---------- 6. Badges, Pills & Demo Mode Banner ---------- */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--primary);
+  background: var(--primary-50);
+  border: 1px solid var(--primary-light);
+}
+
+.demo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid var(--warning-border);
+  white-space: nowrap;
+}
+
+.demo-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  background: linear-gradient(90deg, #FFFBEB 0%, #FEF3C7 100%);
+  border: 1px solid var(--warning-border);
+  border-radius: var(--radius-md);
+  color: #92400E;
+  font-size: 0.84rem;
+}
+
+.demo-banner strong {
+  color: #78350F;
+}
+
+/* ---------- 7. Form Controls & Accessible Validation ---------- */
+.form-label {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--text-heading);
+  margin-bottom: 0.4rem;
+}
+
+.form-control,
+.form-select {
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.68rem 0.95rem;
+  font-size: 0.94rem;
+  color: var(--text-heading);
+  background-color: var(--bg-surface);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-control::placeholder {
+  color: var(--text-light);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+  border-color: var(--danger);
+}
+
+.form-control.is-valid,
+.form-select.is-valid {
+  border-color: var(--success);
+}
+
+.input-icon-group {
+  position: relative;
+}
+
+.input-icon-group .input-icon {
+  position: absolute;
+  left: 0.95rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light);
+  pointer-events: none;
+  font-size: 1rem;
+}
+
+.input-icon-group .form-control {
+  padding-left: 2.65rem;
+}
+
+.input-icon-group .password-toggle {
+  position: absolute;
+  right: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 0.3rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.input-icon-group .password-toggle:hover {
+  color: var(--text-heading);
+  background: var(--bg-subtle);
+}
+
+.form-helper {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.3rem;
+}
+
+/* ---------- 8. Landing Page Navbar ---------- */
+.marketing-navbar {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  padding: 0.85rem 0;
+  transition: box-shadow var(--transition-fast);
+}
+
+.marketing-navbar.scrolled {
+  box-shadow: var(--shadow-sm);
+}
+
+.marketing-navbar .nav-link {
+  font-weight: 500;
+  font-size: 0.94rem;
+  color: var(--text-body);
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-sm);
+}
+
+.marketing-navbar .nav-link:hover,
+.marketing-navbar .nav-link.active {
+  color: var(--primary);
+  background: var(--primary-50);
+}
+
+/* ---------- 9. Hero Section (used in Stage 3) ---------- */
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  padding: 5.5rem 0 4.5rem;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(37, 99, 235, 0.12) 0%, transparent 42%),
+    radial-gradient(circle at 88% 12%, rgba(124, 58, 237, 0.14) 0%, transparent 40%),
+    linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+}
+
+.hero-title {
+  font-size: clamp(2.25rem, 4.5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.hero-subtitle {
+  font-size: 1.12rem;
+  color: var(--text-muted);
+  max-width: 580px;
+}
+
+.hero-mockup-card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(203, 213, 225, 0.8);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  box-shadow: 0 24px 60px -16px rgba(37, 99, 235, 0.18);
+}
+
+.hero-float-badge {
+  position: absolute;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.65rem 0.95rem;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-heading);
+}
+
+/* ---------- 10. Split Auth Layout (used in Stage 4) ---------- */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  background: var(--bg-surface);
+}
+
+.auth-visual-panel {
+  flex: 1 1 46%;
+  background: var(--brand-gradient-dark);
+  color: #FFFFFF;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-visual-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.32), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(124, 58, 237, 0.38), transparent 45%);
+  pointer-events: none;
+}
+
+.auth-visual-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-form-panel {
+  flex: 1 1 54%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 2rem;
+  background: var(--bg-page);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 2.25rem;
+  box-shadow: var(--shadow-md);
+}
+
+.auth-card-wide {
+  max-width: 680px;
+}
+
+/* ---------- 11. Site Footer ---------- */
+.site-footer {
+  background: #0F172A;
+  color: #CBD5E1;
+  padding: 4rem 0 2rem;
+}
+
+.site-footer h6 {
+  color: #FFFFFF;
+  font-size: 0.92rem;
+  margin-bottom: 1rem;
+}
+
+.site-footer a {
+  color: #94A3B8;
+  font-size: 0.9rem;
+}
+
+.site-footer a:hover {
+  color: #FFFFFF;
+}
+
+.footer-divider {
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+/* ---------- 12. Toast Notifications ---------- */
+.s2j-toast-container {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 1090;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: 360px;
+  width: calc(100% - 2.5rem);
+  pointer-events: none;
+}
+
+.s2j-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  box-shadow: var(--shadow-md);
+  font-size: 0.88rem;
+  color: var(--text-heading);
+  animation: slideInRight 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.s2j-toast.toast-success { border-left-color: var(--success); }
+.s2j-toast.toast-warning { border-left-color: var(--warning); }
+.s2j-toast.toast-danger  { border-left-color: var(--danger); }
+
+.s2j-toast .toast-close {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: var(--text-light);
+  padding: 0;
+  cursor: pointer;
+}
+
+.s2j-toast .toast-close:hover {
+  color: var(--text-heading);
+}
+
+/* ---------- 13. Animations ---------- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-fade-up {
+  animation: fadeInUp 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-delay-1 { animation-delay: 90ms; }
+.animate-delay-2 { animation-delay: 180ms; }
+.animate-delay-3 { animation-delay: 270ms; }
+
+.animate-float {
+  animation: gentleFloat 4s ease-in-out infinite;
+}

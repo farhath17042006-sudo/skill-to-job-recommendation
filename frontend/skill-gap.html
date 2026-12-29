@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skill-Gap Analysis — Skill2Job AI (Demo Mode)</title>
+  <meta
+    name="description"
+    content="Compare your candidate skills against required job skills, visualize readiness with Chart.js, and review learning suggestions for missing skills."
+  />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons (CDN) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Shared Project Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       AUTHENTICATED APP SHELL (.app-shell reused consistently)
+       ===================================================================== -->
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside id="appSidebar" class="app-sidebar" aria-label="Application navigation">
+      <div class="sidebar-brand">
+        <a href="index.html" class="brand-link">
+          <img
+            src="assets/images/logo-mark.svg"
+            alt="Skill2Job AI Logo"
+            class="brand-logo-img"
+          />
+          <span>Skill2Job <span class="brand-badge">Demo</span></span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Workspace</div>
+        <a href="dashboard.html" class="sidebar-link">
+          <i class="bi bi-grid-1x2"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="recommendations.html" class="sidebar-link">
+          <i class="bi bi-briefcase"></i>
+          <span>Job Recommendations</span>
+        </a>
+        <a href="skill-gap.html" class="sidebar-link">
+          <i class="bi bi-bar-chart-steps"></i>
+          <span>Skill-Gap Analysis</span>
+        </a>
+
+        <div class="sidebar-section-label">Assessments</div>
+        <a href="mock-test.html" class="sidebar-link">
+          <i class="bi bi-stopwatch"></i>
+          <span>Mock Test</span>
+        </a>
+        <a href="results.html" class="sidebar-link">
+          <i class="bi bi-clipboard2-data"></i>
+          <span>Test Results</span>
+        </a>
+
+        <div class="sidebar-section-label">Account</div>
+        <a href="profile.html" class="sidebar-link">
+          <i class="bi bi-person-badge"></i>
+          <span>Candidate Profile</span>
+        </a>
+        <a href="index.html" class="sidebar-link">
+          <i class="bi bi-house-door"></i>
+          <span>Landing Page</span>
+        </a>
+        <button
+          type="button"
+          class="sidebar-link w-100 border-0 bg-transparent text-start"
+          data-action="logout"
+        >
+          <i class="bi bi-box-arrow-left text-danger"></i>
+          <span class="text-danger">Sign Out</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar User Mini-Card (populated by main.js) -->
+      <div class="sidebar-footer">
+        <div class="sidebar-user-card">
+          <span id="sidebarUserAvatar" class="user-avatar" aria-hidden="true">SK</span>
+          <div class="min-w-0">
+            <div id="sidebarUserName" class="fw-bold text-dark small text-truncate">Candidate</div>
+            <div id="sidebarUserRole" class="text-muted-custom text-truncate" style="font-size: 0.74rem;">
+              Python Developer
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="app-main">
+      <!-- Sticky Topbar -->
+      <header class="app-topbar">
+        <div class="d-flex align-items-center gap-3 min-w-0">
+          <button
+            type="button"
+            id="sidebarToggleBtn"
+            class="sidebar-toggle-btn"
+            aria-label="Open navigation menu"
+            aria-controls="appSidebar"
+            aria-expanded="false"
+          >
+            <i class="bi bi-list"></i>
+          </button>
+          <div class="min-w-0">
+            <h1 class="topbar-title text-truncate">Skill-Gap Analysis</h1>
+            <p class="topbar-subtitle">Compare your skills against required job role competencies</p>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+          <span class="demo-pill d-none d-sm-inline-flex">
+            <i class="bi bi-flask"></i> Demo Analysis
+          </span>
+          <a href="profile.html" class="btn btn-outline-brand btn-sm">
+            <i class="bi bi-pencil-square"></i>
+            <span class="d-none d-md-inline">Edit Skills</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <!-- Demo Mode Transparency Banner -->
+        <div class="demo-banner mb-4" role="note">
+          <div class="d-flex align-items-start align-items-sm-center gap-2">
+            <i class="bi bi-info-circle-fill flex-shrink-0"></i>
+            <span>
+              <strong>Demo Mode Analysis:</strong> Skill comparison uses local set matching against
+              sample job listings — <strong>not</strong> live TF-IDF/ML predictions. Skill match
+              percentage is separate from your mock-test score.
+            </span>
+          </div>
+          <span class="demo-pill">
+            <i class="bi bi-layers"></i> Sample Data
+          </span>
+        </div>
+
+        <!-- Role Selector Card -->
+        <section class="surface-card p-3 p-md-4 mb-4 animate-fade-up" aria-label="Select target job role">
+          <div class="row g-3 align-items-end">
+            <div class="col-lg-6">
+              <label for="jobRoleSelect" class="form-label">Select Sample Job Role</label>
+              <select id="jobRoleSelect" class="form-select"></select>
+              <div class="form-helper">
+                Tip: Links from Dashboard &amp; Job Recommendations pass <code>?job=&lt;job_id&gt;</code> automatically.
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="d-flex flex-wrap justify-content-lg-end gap-2">
+                <a href="recommendations.html" class="btn btn-outline-brand btn-sm">
+                  <i class="bi bi-briefcase"></i> Browse All Jobs
+                </a>
+                <a id="takeMockTestBtn" href="mock-test.html" class="btn btn-brand btn-sm">
+                  <i class="bi bi-stopwatch"></i> Practice Related Mock Test
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Selected Role Summary & KPI Strip -->
+        <section class="row g-3 mb-4" aria-label="Skill-gap summary metrics">
+          <div class="col-sm-6 col-xl-3">
+            <article class="stat-card">
+              <div class="d-flex align-items-start justify-content-between gap-2">
+                <div>
+                  <div class="stat-label">Skill Match (Demo)</div>
+                  <div id="gapMatchPercent" class="stat-value mt-1">0%</div>
+                </div>
+                <span class="stat-icon stat-icon-blue">
+                  <i class="bi bi-bullseye"></i>
+                </span>
+              </div>
+              <small id="gapAnalysisMeta" class="text-muted-custom">Role readiness overlap</small>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <article class="stat-card">
+              <div class="d-flex align-items-start justify-content-between gap-2">
+                <div>
+                  <div class="stat-label">Matched Skills</div>
+                  <div id="gapMatchedCount" class="stat-value mt-1">0</div>
+                </div>
+                <span class="stat-icon stat-icon-green">
+                  <i class="bi bi-check2-circle"></i>
+                </span>
+              </div>
+              <small class="text-muted-custom">Already in your profile</small>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <article class="stat-card">
+              <div class="d-flex align-items-start justify-content-between gap-2">
+                <div>
+                  <div class="stat-label">Missing Skills</div>
+                  <div id="gapMissingCount" class="stat-value mt-1">0</div>
+                </div>
+                <span class="stat-icon stat-icon-rose">
+                  <i class="bi bi-exclamation-triangle"></i>
+                </span>
+              </div>
+              <small class="text-muted-custom">Suggested focus areas</small>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <article class="stat-card">
+              <div class="d-flex align-items-start justify-content-between gap-2">
+                <div>
+                  <div class="stat-label">Required Total</div>
+                  <div id="gapRequiredCount" class="stat-value mt-1">0</div>
+                </div>
+                <span class="stat-icon stat-icon-purple">
+                  <i class="bi bi-list-check"></i>
+                </span>
+              </div>
+              <small id="gapJobIdMeta" class="text-muted-custom font-monospace">JOB-101</small>
+            </article>
+          </div>
+        </section>
+
+        <!-- Chart.js Readiness Donut + Progress Breakdown -->
+        <section class="row g-4 mb-4">
+          <!-- Donut Chart -->
+          <div class="col-lg-5">
+            <article class="surface-card h-100">
+              <div class="card-header-clean">
+                <div>
+                  <h2 class="h6 mb-0">Skill Readiness Ratio</h2>
+                  <small class="text-muted-custom">Matched vs. Missing required skills</small>
+                </div>
+                <span class="demo-pill">Demo</span>
+              </div>
+              <div class="card-body-clean">
+                <div class="chart-box">
+                  <canvas id="skillGapChart" aria-label="Doughnut chart comparing matched and missing required skills" role="img"></canvas>
+                  <div id="skillGapChartFallback" class="d-none text-center text-muted-custom small py-5"></div>
+                </div>
+                <div class="d-flex justify-content-center gap-4 mt-3 small">
+                  <span class="d-inline-flex align-items-center gap-2">
+                    <span class="rounded-circle d-inline-block" style="width: 10px; height: 10px; background: #059669;"></span>
+                    Matched (<strong id="legendMatched">0</strong>)
+                  </span>
+                  <span class="d-inline-flex align-items-center gap-2">
+                    <span class="rounded-circle d-inline-block" style="width: 10px; height: 10px; background: #DC2626;"></span>
+                    Missing (<strong id="legendMissing">0</strong>)
+                  </span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Role Progress & Requirement Checklist -->
+          <div class="col-lg-7">
+            <article class="surface-card h-100">
+              <div class="card-header-clean">
+                <div>
+                  <h2 id="selectedRoleHeading" class="h6 mb-0">Required Skill Checklist</h2>
+                  <small id="selectedRoleCompany" class="text-muted-custom">Sample company • location</small>
+                </div>
+                <span id="roleMatchBadge" class="match-badge match-medium">0% Demo</span>
+              </div>
+              <div class="card-body-clean">
+                <div class="d-flex justify-content-between small mb-2">
+                  <span class="text-muted-custom">Overall required skill match (Demo calculation)</span>
+                  <strong id="roleProgressLabel">0%</strong>
+                </div>
+                <div class="progress progress-modern mb-4" role="progressbar" aria-label="Selected role required skill match" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                  <div id="roleProgressBar" class="progress-bar" style="width: 0%;"></div>
+                </div>
+
+                <!-- Per-skill progress bars -->
+                <div id="skillChecklistBars" class="d-flex flex-column gap-3"></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Complete Schema Skill Lists: Candidate | Required | Matched | Missing -->
+        <section class="row g-4 mb-4" aria-label="Skill comparison lists">
+          <div class="col-md-6">
+            <article class="surface-card h-100">
+              <div class="card-header-clean">
+                <h2 class="h6 mb-0"><i class="bi bi-person-check text-primary me-1"></i>Your Candidate Skills</h2>
+                <span id="candidateSkillsCount" class="badge bg-light text-secondary border">0</span>
+              </div>
+              <div class="card-body-clean">
+                <div id="candidateSkillsTags" class="d-flex flex-wrap gap-2"></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6">
+            <article class="surface-card h-100">
+              <div class="card-header-clean">
+                <h2 class="h6 mb-0"><i class="bi bi-briefcase text-secondary me-1"></i>All Required Skills</h2>
+                <span id="requiredSkillsCount" class="badge bg-light text-secondary border">0</span>
+              </div>
+              <div class="card-body-clean">
+                <div id="requiredSkillsTags" class="d-flex flex-wrap gap-2 mb-3"></div>
+                <div class="pt-2 border-top">
+                  <div class="small fw-semibold text-muted-custom mb-2">Preferred / Bonus Skills</div>
+                  <div id="preferredSkillsTags" class="d-flex flex-wrap gap-2"></div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6">
+            <article class="surface-card h-100">
+              <div class="card-header-clean">
+                <h2 class="h6 mb-0 text-success"><i class="bi bi-check-circle-fill me-1"></i>Matched Skills</h2>
+                <span id="matchedListCount" class="badge bg-success-subtle text-success border">0</span>
+              </div>
+              <div class="card-body-clean">
+                <div id="matchedSkillsTags" class="d-flex flex-wrap gap-2"></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6">
+            <article class="surface-card h-100">
+              <div class="card-header-clean">
+                <h2 class="h6 mb-0 text-danger"><i class="bi bi-exclamation-circle-fill me-1"></i>Missing Skills</h2>
+                <span id="missingListCount" class="badge bg-danger-subtle text-danger border">0</span>
+              </div>
+              <div class="card-body-clean">
+                <div id="missingSkillsTags" class="d-flex flex-wrap gap-2"></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Learning Recommendations for Missing Skills (from api.js) -->
+        <section aria-label="Learning recommendations for missing skills">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <div>
+              <h2 class="h5 mb-0">Suggested Learning Roadmap</h2>
+              <small class="text-muted-custom">Sample study tips mapped to missing skills from <code>api.js</code></small>
+            </div>
+            <a id="roadmapMockBtn" href="mock-test.html" class="btn btn-soft-purple btn-sm">
+              <i class="bi bi-play-circle"></i> Test Yourself: <span id="mockRoleLabel">Python Developer</span>
+            </a>
+          </div>
+
+          <div id="learningRoadmapGrid" class="row g-3"></div>
+        </section>
+
+        <!-- Separation Reminder Footer Card -->
+        <section class="surface-card p-3 mt-4 bg-brand-soft border-0">
+          <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 small">
+            <span class="text-muted-custom">
+              <i class="bi bi-shield-check text-primary me-1"></i>
+              <strong>Score Separation Note:</strong> Job skill-match % shows profile overlap only.
+              Mock-test score measures quiz accuracy and is viewed on the Dashboard &amp; Results pages.
+            </span>
+            <span id="analysisDateText" class="text-muted-custom flex-shrink-0">Analysis date: —</span>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Chart.js 4.4 (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <!-- Shared API Layer & Utilities -->
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <!-- Stage 8: Skill-Gap Analysis Logic -->
+  <script src="js/skill-gap.js"></script>
+</body>
+</html>

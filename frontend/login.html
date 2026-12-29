@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Skill2Job AI (Demo Mode)</title>
+  <meta
+    name="description"
+    content="Sign in to the Skill-to-Job Recommendation System demo workspace to explore job matches, skill gaps, and mock tests."
+  />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons (CDN) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Shared Project Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       SPLIT-SCREEN AUTHENTICATION LAYOUT (.auth-page from style.css)
+       Left: Branded Visual Panel | Right: Login Form Card
+       ===================================================================== -->
+  <div class="auth-page">
+    <!-- Left Visual Panel -->
+    <aside class="auth-visual-panel" aria-label="Skill2Job AI welcome panel">
+      <div>
+        <a href="index.html" class="brand-link text-white text-decoration-none">
+          <img
+            src="assets/images/logo-mark.svg"
+            alt="Skill2Job AI Logo"
+            class="brand-logo-img"
+          />
+          <span class="text-white">Skill2Job AI</span>
+        </a>
+      </div>
+
+      <div class="my-4 my-lg-0">
+        <span class="demo-pill mb-3">
+          <i class="bi bi-flask"></i> Demo Mode • Not Real Auth
+        </span>
+        <h1 class="display-6 fw-bold text-white mb-3">
+          Welcome Back to Your Career Workspace
+        </h1>
+        <p class="mb-4" style="color: #CBD5E1; max-width: 440px;">
+          Review your candidate profile, explore sample job skill overlaps, close missing
+          skills, and practice role-based mock tests in one clean interface.
+        </p>
+
+        <ul class="list-unstyled d-flex flex-column gap-3 mb-0 small" style="color: #E2E8F0;">
+          <li class="d-flex align-items-center gap-2">
+            <i class="bi bi-check-circle-fill text-info"></i>
+            <span>Skill-based role comparison (demo overlap until Flask ML connects)</span>
+          </li>
+          <li class="d-flex align-items-center gap-2">
+            <i class="bi bi-check-circle-fill text-info"></i>
+            <span>Clear matched vs. missing skill-gap tracking</span>
+          </li>
+          <li class="d-flex align-items-center gap-2">
+            <i class="bi bi-check-circle-fill text-info"></i>
+            <span>Mock test scores tracked separately from job-matching scores</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="small" style="color: #94A3B8;">
+        <a href="index.html" class="text-white-50 d-inline-flex align-items-center gap-1">
+          <i class="bi bi-arrow-left"></i> Back to Landing Page
+        </a>
+      </div>
+    </aside>
+
+    <!-- Right Login Form Panel -->
+    <main class="auth-form-panel">
+      <div class="auth-card animate-fade-up">
+        <!-- Header -->
+        <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+          <h2 class="h3 mb-0">Sign In</h2>
+          <span class="demo-pill">
+            <i class="bi bi-shield-exclamation"></i> Demo Only
+          </span>
+        </div>
+        <p class="text-muted-custom small mb-4">
+          Enter your demo account email and password to continue.
+        </p>
+
+        <!-- Demo Mode Security Notice -->
+        <div class="demo-banner mb-4" role="note">
+          <div class="d-flex align-items-start gap-2">
+            <i class="bi bi-info-circle-fill flex-shrink-0 mt-1"></i>
+            <span class="small">
+              <strong>Demo Mode Notice:</strong> Authentication runs locally in your browser using
+              <code>localStorage</code>. Real password security will be handled by the future Python Flask backend.
+            </span>
+          </div>
+        </div>
+
+        <!-- Feedback Alert Container (populated by js/auth.js) -->
+        <div id="loginAlert" class="alert d-none small mb-3" role="alert" aria-live="polite"></div>
+
+        <!-- Login Form (novalidate lets our custom accessible JS validation run) -->
+        <form id="loginForm" novalidate>
+          <!-- Email -->
+          <div class="mb-3">
+            <label for="loginEmail" class="form-label">Email Address</label>
+            <div class="input-icon-group">
+              <i class="bi bi-envelope input-icon" aria-hidden="true"></i>
+              <input
+                type="email"
+                id="loginEmail"
+                name="email"
+                class="form-control"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <div class="invalid-feedback" id="loginEmailError"></div>
+          </div>
+
+          <!-- Password with Shared Visibility Toggle (main.js) -->
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label for="loginPassword" class="form-label mb-0">Password</label>
+              <span class="small text-muted-custom">Min. 6 characters</span>
+            </div>
+            <div class="input-icon-group">
+              <i class="bi bi-lock input-icon" aria-hidden="true"></i>
+              <input
+                type="password"
+                id="loginPassword"
+                name="password"
+                class="form-control pe-5"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                data-toggle-password="loginPassword"
+                aria-label="Show password"
+              >
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            <div class="invalid-feedback" id="loginPasswordError"></div>
+          </div>
+
+          <!-- Remember Me (saves email only, NEVER the password) -->
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-4">
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="rememberMe"
+              />
+              <label class="form-check-label small text-muted-custom" for="rememberMe">
+                Remember my email on this device
+              </label>
+            </div>
+          </div>
+
+          <!-- Primary Submit -->
+          <button type="submit" class="btn btn-brand w-100 py-2 mb-3">
+            <i class="bi bi-box-arrow-in-right"></i>
+            Sign In (Demo)
+          </button>
+
+          <!-- Instant Demo Preview Button -->
+          <button
+            type="button"
+            id="demoLoginBtn"
+            class="btn btn-soft-purple w-100 py-2 mb-3"
+          >
+            <i class="bi bi-stars"></i>
+            Continue with Sample Student Profile
+          </button>
+        </form>
+
+        <!-- Footer Links -->
+        <p class="text-center text-muted-custom small mb-2">
+          New to Skill2Job?
+          <a href="register.html" class="fw-semibold">Create a demo account</a>
+        </p>
+        <p class="text-center small mb-0">
+          <a href="index.html" class="text-muted-custom">
+            <i class="bi bi-house-door me-1"></i>Return to Landing Page
+          </a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Shared API Layer & Utilities -->
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <!-- Stage 4: Auth Logic -->
+  <script src="js/auth.js"></script>
+</body>
+</html>

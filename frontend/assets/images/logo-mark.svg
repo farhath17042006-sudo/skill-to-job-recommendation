@@ -1,0 +1,18 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Skill2Job AI logo mark">
+  <defs>
+    <linearGradient id="s2jGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="s2jSpark" x1="11" y1="10" x2="29" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E0E7FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="12" fill="url(#s2jGrad)"/>
+  <path d="M12.5 26.5L18.2 19.8L22.2 23.4L28 14.5" stroke="url(#s2jSpark)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M23.5 14.5H28V19" stroke="url(#s2jSpark)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="12.5" cy="26.5" r="2.2" fill="#FFFFFF"/>
+  <circle cx="18.2" cy="19.8" r="2.2" fill="#FFFFFF"/>
+  <circle cx="22.2" cy="23.4" r="2.2" fill="#C4B5FD"/>
+</svg>

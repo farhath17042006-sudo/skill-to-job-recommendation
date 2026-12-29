@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mock Test Results — Skill2Job AI (Demo Mode)</title>
+  <meta
+    name="description"
+    content="Review your mock test score, topic-wise Chart.js performance, strong and weak topics, improvement tips, answer explanations, and attempt history."
+  />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons (CDN) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Shared Project Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       AUTHENTICATED APP SHELL (.app-shell reused consistently)
+       ===================================================================== -->
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside id="appSidebar" class="app-sidebar" aria-label="Application navigation">
+      <div class="sidebar-brand">
+        <a href="index.html" class="brand-link">
+          <img
+            src="assets/images/logo-mark.svg"
+            alt="Skill2Job AI Logo"
+            class="brand-logo-img"
+          />
+          <span>Skill2Job <span class="brand-badge">Demo</span></span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Workspace</div>
+        <a href="dashboard.html" class="sidebar-link">
+          <i class="bi bi-grid-1x2"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="recommendations.html" class="sidebar-link">
+          <i class="bi bi-briefcase"></i>
+          <span>Job Recommendations</span>
+        </a>
+        <a href="skill-gap.html" class="sidebar-link">
+          <i class="bi bi-bar-chart-steps"></i>
+          <span>Skill-Gap Analysis</span>
+        </a>
+
+        <div class="sidebar-section-label">Assessments</div>
+        <a href="mock-test.html" class="sidebar-link">
+          <i class="bi bi-stopwatch"></i>
+          <span>Mock Test</span>
+        </a>
+        <a href="results.html" class="sidebar-link">
+          <i class="bi bi-clipboard2-data"></i>
+          <span>Test Results</span>
+        </a>
+
+        <div class="sidebar-section-label">Account</div>
+        <a href="profile.html" class="sidebar-link">
+          <i class="bi bi-person-badge"></i>
+          <span>Candidate Profile</span>
+        </a>
+        <a href="index.html" class="sidebar-link">
+          <i class="bi bi-house-door"></i>
+          <span>Landing Page</span>
+        </a>
+        <button
+          type="button"
+          class="sidebar-link w-100 border-0 bg-transparent text-start"
+          data-action="logout"
+        >
+          <i class="bi bi-box-arrow-left text-danger"></i>
+          <span class="text-danger">Sign Out</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar User Mini-Card (populated by main.js) -->
+      <div class="sidebar-footer">
+        <div class="sidebar-user-card">
+          <span id="sidebarUserAvatar" class="user-avatar" aria-hidden="true">SK</span>
+          <div class="min-w-0">
+            <div id="sidebarUserName" class="fw-bold text-dark small text-truncate">Candidate</div>
+            <div id="sidebarUserRole" class="text-muted-custom text-truncate" style="font-size: 0.74rem;">
+              Python Developer
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="app-main">
+      <!-- Sticky Topbar -->
+      <header class="app-topbar">
+        <div class="d-flex align-items-center gap-3 min-w-0">
+          <button
+            type="button"
+            id="sidebarToggleBtn"
+            class="sidebar-toggle-btn"
+            aria-label="Open navigation menu"
+            aria-controls="appSidebar"
+            aria-expanded="false"
+          >
+            <i class="bi bi-list"></i>
+          </button>
+          <div class="min-w-0">
+            <h1 class="topbar-title text-truncate">Mock Test Results</h1>
+            <p class="topbar-subtitle">Topic-wise breakdown, answer review, and local attempt history</p>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+          <span class="demo-pill d-none d-sm-inline-flex">
+            <i class="bi bi-flask"></i> Demo Practice Score
+          </span>
+          <a id="topRetakeBtn" href="mock-test.html" class="btn btn-brand btn-sm">
+            <i class="bi bi-arrow-repeat"></i>
+            <span class="d-none d-md-inline">Retake Test</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <!-- Demo Mode & Score Separation Banner -->
+        <div class="demo-banner mb-4" role="note">
+          <div class="d-flex align-items-start align-items-sm-center gap-2">
+            <i class="bi bi-info-circle-fill flex-shrink-0"></i>
+            <span>
+              <strong>Separate Metric Notice:</strong> Your <strong>Mock Test Score</strong> measures quiz accuracy on
+              sample questions saved in <code>localStorage</code>. It is <strong>not</strong> combined with your
+              <strong>Job Match Score</strong> (skill overlap).
+            </span>
+          </div>
+          <span class="demo-pill">
+            <i class="bi bi-clipboard2-data"></i> Local Results
+          </span>
+        </div>
+
+        <!-- =================================================================
+             EMPTY / CORRUPTED DATA STATE (Shown if no valid result exists)
+             No fake scores or invented attempts are displayed!
+             ================================================================= -->
+        <section id="noResultsState" class="empty-state py-5 d-none" aria-label="No mock test results available">
+          <i class="bi bi-clipboard2-x mb-3"></i>
+          <h2 class="h4 mb-2">No Mock Test Results Found</h2>
+          <p id="noResultsMessage" class="text-muted-custom small mx-auto mb-4" style="max-width: 440px;">
+            You have not completed a mock test yet in this browser. Start a role-based practice test to
+            generate real topic-wise scoring and answer explanations here.
+          </p>
+          <div class="d-flex flex-wrap justify-content-center gap-2">
+            <a href="mock-test.html" class="btn btn-brand">
+              <i class="bi bi-play-circle-fill"></i> Start a Mock Test
+            </a>
+            <a href="dashboard.html" class="btn btn-outline-brand">
+              <i class="bi bi-grid-1x2"></i> Back to Dashboard
+            </a>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             RESULTS CONTENT (Shown when valid s2j_latest_test_result exists)
+             ================================================================= -->
+        <div id="resultsContent" class="d-none">
+          <!-- 1. Hero Score Summary + 5 Stat Cards -->
+          <section class="surface-card p-4 mb-4 animate-fade-up" aria-label="Overall mock test score summary">
+            <div class="row g-4 align-items-center">
+              <!-- Score Circle -->
+              <div class="col-md-4 col-lg-3 text-center">
+                <div id="scoreCircle" class="score-hero-circle mb-2">
+                  <div id="overallPercent" class="score-percent">0%</div>
+                  <div class="small text-muted-custom fw-semibold">Test Score</div>
+                </div>
+                <span id="scoreBandBadge" class="match-badge match-medium">Practice Result</span>
+              </div>
+
+              <!-- Details & KPI Breakdown -->
+              <div class="col-md-8 col-lg-9">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                  <div>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                      <h2 id="resultRoleHeading" class="h4 mb-0">Role Mock Test</h2>
+                      <span id="submissionModeBadge" class="badge rounded-pill bg-light text-secondary border">Manual Submit</span>
+                    </div>
+                    <small id="resultTimestamp" class="text-muted-custom">Submitted locally</small>
+                  </div>
+                  <div class="d-flex flex-wrap gap-2">
+                    <a id="retakeTestBtn" href="mock-test.html" class="btn btn-brand btn-sm">
+                      <i class="bi bi-arrow-repeat"></i> Retake Test
+                    </a>
+                    <a href="skill-gap.html" class="btn btn-soft-purple btn-sm">
+                      <i class="bi bi-bar-chart-steps"></i> Check Skill Gap
+                    </a>
+                  </div>
+                </div>
+
+                <div class="row g-2 g-sm-3">
+                  <div class="col-6 col-sm-4 col-xl">
+                    <div class="p-3 rounded-3 bg-light border text-center h-100">
+                      <div class="small text-muted-custom">Total</div>
+                      <div id="statTotal" class="fw-bold fs-4 text-dark">0</div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-sm-4 col-xl">
+                    <div class="p-3 rounded-3 bg-success-subtle border border-success-subtle text-center h-100">
+                      <div class="small text-success fw-semibold">Correct</div>
+                      <div id="statCorrect" class="fw-bold fs-4 text-success">0</div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-sm-4 col-xl">
+                    <div class="p-3 rounded-3 bg-danger-subtle border border-danger-subtle text-center h-100">
+                      <div class="small text-danger fw-semibold">Incorrect</div>
+                      <div id="statIncorrect" class="fw-bold fs-4 text-danger">0</div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-sm-6 col-xl">
+                    <div class="p-3 rounded-3 bg-warning-subtle border border-warning-subtle text-center h-100">
+                      <div class="small text-warning-emphasis fw-semibold">Unanswered</div>
+                      <div id="statUnanswered" class="fw-bold fs-4 text-warning-emphasis">0</div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-sm-6 col-xl">
+                    <div class="p-3 rounded-3 bg-primary-subtle border border-primary-subtle text-center h-100">
+                      <div class="small text-primary fw-semibold">Time Spent</div>
+                      <div id="statTimeSpent" class="fw-bold fs-4 text-primary">00:00</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Topic-Wise Chart.js + Strong/Weak Topics -->
+          <section class="row g-4 mb-4">
+            <!-- Bar Chart -->
+            <div class="col-lg-7">
+              <article class="surface-card h-100">
+                <div class="card-header-clean">
+                  <div>
+                    <h2 class="h6 mb-0">Topic-Wise Performance</h2>
+                    <small class="text-muted-custom">Accuracy (%) grouped by question topic</small>
+                  </div>
+                  <span class="demo-pill">Mock Test Only</span>
+                </div>
+                <div class="card-body-clean">
+                  <div class="chart-box">
+                    <canvas id="topicPerformanceChart" aria-label="Bar chart showing mock test accuracy by topic" role="img"></canvas>
+                    <div id="topicChartFallback" class="d-none text-center text-muted-custom small py-5"></div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Strong & Weak Topics + Tips -->
+            <div class="col-lg-5">
+              <article class="surface-card h-100 d-flex flex-column">
+                <div class="card-header-clean">
+                  <h2 class="h6 mb-0">Strengths &amp; Focus Areas</h2>
+                  <small class="text-muted-custom">Threshold: 70%</small>
+                </div>
+                <div class="card-body-clean flex-grow-1">
+                  <div class="mb-4">
+                    <h3 class="h6 text-success mb-2">
+                      <i class="bi bi-check-circle-fill me-1"></i>Strong Topics (≥ 70%)
+                    </h3>
+                    <div id="strongTopicsList" class="d-flex flex-wrap gap-2"></div>
+                  </div>
+
+                  <div>
+                    <h3 class="h6 text-danger mb-2">
+                      <i class="bi bi-exclamation-circle-fill me-1"></i>Weak Topics (&lt; 70%)
+                    </h3>
+                    <div id="weakTopicsList" class="d-flex flex-wrap gap-2"></div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 3. Improvement Suggestions for Weak Topics -->
+          <section class="surface-card mb-4" aria-label="Improvement suggestions for weak topics">
+            <div class="card-header-clean">
+              <div>
+                <h2 class="h6 mb-0">Improvement Suggestions</h2>
+                <small class="text-muted-custom">Study recommendations matched to topics scoring below 70%</small>
+              </div>
+              <span class="badge bg-light text-secondary border">Demo Study Tips</span>
+            </div>
+            <div class="card-body-clean">
+              <div id="suggestionsGrid" class="row g-3"></div>
+            </div>
+          </section>
+
+          <!-- 4. Question-by-Question Answer Review -->
+          <section class="surface-card mb-4" aria-label="Question-by-question answer review">
+            <div class="card-header-clean flex-wrap">
+              <div>
+                <h2 class="h6 mb-0">Answer Review &amp; Explanations</h2>
+                <small class="text-muted-custom">Compare your selected answer against the correct option</small>
+              </div>
+              <div id="reviewFilterBar" class="d-flex flex-wrap gap-2" role="group" aria-label="Filter answer review">
+                <button type="button" class="filter-pill active" data-review-filter="all">All</button>
+                <button type="button" class="filter-pill" data-review-filter="correct">Correct</button>
+                <button type="button" class="filter-pill" data-review-filter="incorrect">Incorrect</button>
+                <button type="button" class="filter-pill" data-review-filter="unanswered">Unanswered</button>
+              </div>
+            </div>
+            <div class="card-body-clean">
+              <div id="answerReviewList" class="d-flex flex-column gap-3"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- 5. Previous Attempt History (Shown whenever valid history exists) -->
+        <section id="historySection" class="surface-card d-none" aria-label="Previous mock test attempt history">
+          <div class="card-header-clean">
+            <div>
+              <h2 class="h6 mb-0">Attempt History</h2>
+              <small class="text-muted-custom">Saved locally under <code>s2j_mock_test_history</code></small>
+            </div>
+            <span id="historyCountBadge" class="badge rounded-pill bg-primary-subtle text-primary border">0</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 small">
+              <thead class="table-light">
+                <tr>
+                  <th class="ps-4">#</th>
+                  <th>Role Track</th>
+                  <th>Mock Test Score</th>
+                  <th>Correct / Total</th>
+                  <th>Submission</th>
+                  <th class="pe-4">Date &amp; Time</th>
+                </tr>
+              </thead>
+              <tbody id="attemptHistoryBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Chart.js 4.4 (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <!-- Shared API Layer & Utilities -->
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- Stage 10: Inline Page Script (keeps changes strictly inside results.html) -->
+  <script>
+    (function () {
+      'use strict';
+
+      const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
+      let latestResult = null;
+      let activeReviewFilter = 'all';
+      let topicChartInstance = null;
+
+      function formatDuration(totalSeconds) {
+        const safe = Math.max(0, Number(totalSeconds) || 0);
+        const mins = Math.floor(safe / 60);
+        const secs = safe % 60;
+        return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+
+      function formatTimestamp(isoString) {
+        if (!isoString) return '—';
+        const d = new Date(isoString);
+        if (Number.isNaN(d.getTime())) return '—';
+        return d.toLocaleString(undefined, {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      }
+
+      function isValidResult(obj) {
+        return Boolean(
+          obj &&
+          typeof obj === 'object' &&
+          typeof obj.role === 'string' &&
+          typeof obj.percentage === 'number' &&
+          Array.isArray(obj.reviewItems)
+        );
+      }
+
+      function isValidHistoryEntry(entry) {
+        return Boolean(
+          entry &&
+          typeof entry === 'object' &&
+          typeof entry.role === 'string' &&
+          typeof entry.percentage === 'number' &&
+          typeof entry.totalQuestions === 'number'
+        );
+      }
+
+      function renderSummary(result) {
+        const pct = Math.min(100, Math.max(0, Math.round(result.percentage)));
+        document.getElementById('overallPercent').textContent = `${pct}%`;
+
+        const circle = document.getElementById('scoreCircle');
+        const band = document.getElementById('scoreBandBadge');
+        if (pct >= 70) {
+          circle.style.borderColor = '#059669';
+          band.className = 'match-badge match-high';
+          band.textContent = 'Strong Attempt';
+        } else if (pct >= 45) {
+          circle.style.borderColor = '#2563EB';
+          band.className = 'match-badge match-medium';
+          band.textContent = 'Good Progress';
+        } else {
+          circle.style.borderColor = '#D97706';
+          band.className = 'match-badge match-low';
+          band.textContent = 'Needs Practice';
+        }
+
+        document.getElementById('resultRoleHeading').textContent = `${result.role} Mock Test`;
+        document.getElementById('resultTimestamp').textContent = `Submitted: ${formatTimestamp(result.submittedAt)}`;
+
+        const modeBadge = document.getElementById('submissionModeBadge');
+        if (result.timedOut) {
+          modeBadge.textContent = 'Auto-Submitted (Timeout)';
+          modeBadge.className = 'badge rounded-pill bg-warning-subtle text-warning-emphasis border';
+        } else {
+          modeBadge.textContent = 'Manual Submit';
+          modeBadge.className = 'badge rounded-pill bg-light text-secondary border';
+        }
+
+        document.getElementById('statTotal').textContent = String(result.totalQuestions ?? result.reviewItems.length);
+        document.getElementById('statCorrect').textContent = String(result.correctCount ?? 0);
+        document.getElementById('statIncorrect').textContent = String(result.incorrectCount ?? 0);
+        document.getElementById('statUnanswered').textContent = String(result.unansweredCount ?? 0);
+        document.getElementById('statTimeSpent').textContent = formatDuration(result.timeSpentSeconds);
+
+        const retakeUrl = `mock-test.html?role=${encodeURIComponent(result.role)}`;
+        document.getElementById('retakeTestBtn').href = retakeUrl;
+        document.getElementById('topRetakeBtn').href = retakeUrl;
+      }
+
+      function renderTopicChart(topicBreakdown) {
+        const canvas = document.getElementById('topicPerformanceChart');
+        const fallback = document.getElementById('topicChartFallback');
+        if (!canvas) return;
+
+        if (!Array.isArray(topicBreakdown) || topicBreakdown.length === 0) {
+          canvas.classList.add('d-none');
+          fallback.classList.remove('d-none');
+          fallback.textContent = 'No topic breakdown recorded in this saved attempt.';
+          return;
+        }
+
+        if (typeof window.Chart === 'undefined') {
+          canvas.classList.add('d-none');
+          fallback.classList.remove('d-none');
+          fallback.textContent = 'Chart.js could not load (check internet connection). See strong/weak topics and answer review below.';
+          return;
+        }
+
+        canvas.classList.remove('d-none');
+        fallback.classList.add('d-none');
+
+        if (topicChartInstance) topicChartInstance.destroy();
+
+        const labels = topicBreakdown.map((t) => t.topic);
+        const values = topicBreakdown.map((t) => t.percentage);
+        const colors = values.map((v) =>
+          v >= 70 ? 'rgba(5, 150, 105, 0.85)' : v >= 40 ? 'rgba(217, 119, 6, 0.85)' : 'rgba(220, 38, 38, 0.85)'
+        );
+
+        topicChartInstance = new window.Chart(canvas, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Topic Accuracy (%)',
+                data: values,
+                backgroundColor: colors,
+                borderRadius: 8,
+                maxBarThickness: 48
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => {
+                    const row = topicBreakdown[ctx.dataIndex];
+                    return ` ${ctx.parsed.y}% (${row.correct}/${row.total} correct)`;
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 100,
+                ticks: { callback: (v) => `${v}%` },
+                grid: { color: '#E2E8F0' }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { font: { size: 11 } }
+              }
+            }
+          }
+        });
+      }
+
+      function renderTopicsAndSuggestions(result) {
+        const strong = Array.isArray(result.strongTopics) ? result.strongTopics : [];
+        const weak = Array.isArray(result.weakTopics) ? result.weakTopics : [];
+        const resources = window.API?.demoData?.learningResources || {};
+
+        const strongEl = document.getElementById('strongTopicsList');
+        strongEl.innerHTML = strong.length
+          ? strong
+              .map((t) => `<span class="skill-tag skill-tag-matched"><i class="bi bi-check2"></i>${window.S2J.escapeHTML(t)}</span>`)
+              .join('')
+          : '<span class="text-muted-custom small fst-italic">No topics reached 70% yet in this attempt.</span>';
+
+        const weakEl = document.getElementById('weakTopicsList');
+        weakEl.innerHTML = weak.length
+          ? weak
+              .map((t) => `<span class="skill-tag skill-tag-missing"><i class="bi bi-exclamation-circle"></i>${window.S2J.escapeHTML(t)}</span>`)
+              .join('')
+          : '<span class="text-success small fw-medium">None! Every tested topic scored 70% or higher.</span>';
+
+        const grid = document.getElementById('suggestionsGrid');
+        if (!weak.length) {
+          grid.innerHTML = `
+            <div class="col-12">
+              <div class="p-4 rounded-3 bg-success-subtle border border-success-subtle text-center">
+                <i class="bi bi-trophy-fill text-success fs-3 d-block mb-2"></i>
+                <div class="fw-bold text-dark mb-1">All Tested Topics Are Strong!</div>
+                <p class="small text-muted-custom mb-0">
+                  Consider trying a harder track or reviewing your target job’s missing skills in Skill-Gap Analysis.
+                </p>
+              </div>
+            </div>`;
+          return;
+        }
+
+        grid.innerHTML = weak
+          .map((topic) => {
+            const info = resources[topic];
+            const tipText = info
+              ? info.tip
+              : `Review the core fundamentals of ${topic}, practice short exercises, and retake this mock test.`;
+            const metaText = info ? `${info.level} • ${info.duration}` : 'Practice Focus';
+            return `
+              <div class="col-md-6 col-xl-4">
+                <article class="p-3 rounded-3 border bg-light h-100 d-flex flex-column">
+                  <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                    <h3 class="h6 mb-0">${window.S2J.escapeHTML(topic)}</h3>
+                    <span class="skill-tag skill-tag-preferred">${window.S2J.escapeHTML(metaText)}</span>
+                  </div>
+                  <p class="small text-muted-custom mb-0 flex-grow-1">${window.S2J.escapeHTML(tipText)}</p>
+                </article>
+              </div>`;
+          })
+          .join('');
+      }
+
+      function renderAnswerReview() {
+        const container = document.getElementById('answerReviewList');
+        if (!container || !latestResult) return;
+
+        const items = latestResult.reviewItems.filter((item) => {
+          if (activeReviewFilter === 'correct') return item.isCorrect;
+          if (activeReviewFilter === 'incorrect') return !item.isCorrect && !item.isUnanswered;
+          if (activeReviewFilter === 'unanswered') return item.isUnanswered;
+          return true;
+        });
+
+        if (!items.length) {
+          container.innerHTML = `
+            <div class="text-center py-4 text-muted-custom small border rounded-3 bg-light">
+              No questions match the <strong>${window.S2J.escapeHTML(activeReviewFilter)}</strong> filter.
+            </div>`;
+          return;
+        }
+
+        container.innerHTML = items
+          .map((item) => {
+            const originalIndex = latestResult.reviewItems.indexOf(item) + 1;
+            const statusBadge = item.isUnanswered
+              ? '<span class="badge rounded-pill bg-warning-subtle text-warning-emphasis border">Unanswered</span>'
+              : item.isCorrect
+                ? '<span class="badge rounded-pill bg-success-subtle text-success border">Correct</span>'
+                : '<span class="badge rounded-pill bg-danger-subtle text-danger border">Incorrect</span>';
+
+            const optionsHtml = Array.isArray(item.options)
+              ? item.options
+                  .map((opt, idx) => {
+                    const isRight = idx === item.answerIndex;
+                    const isPicked = idx === item.selectedIndex;
+                    let cls = 'border rounded-3 p-2 px-3 small d-flex align-items-center justify-content-between gap-2 bg-white';
+                    let tag = '';
+
+                    if (isRight) {
+                      cls = 'border border-success rounded-3 p-2 px-3 small d-flex align-items-center justify-content-between gap-2 bg-success-subtle';
+                      tag = '<span class="fw-semibold text-success flex-shrink-0"><i class="bi bi-check-circle-fill me-1"></i>Correct</span>';
+                    } else if (isPicked && !isRight) {
+                      cls = 'border border-danger rounded-3 p-2 px-3 small d-flex align-items-center justify-content-between gap-2 bg-danger-subtle';
+                      tag = '<span class="fw-semibold text-danger flex-shrink-0"><i class="bi bi-x-circle-fill me-1"></i>Your Answer</span>';
+                    }
+
+                    return `
+                      <div class="${cls}">
+                        <span><strong>${OPTION_LETTERS[idx] || idx + 1}.</strong> ${window.S2J.escapeHTML(opt)}</span>
+                        ${tag}
+                      </div>`;
+                  })
+                  .join('')
+              : '';
+
+            const explanationHtml = item.explanation
+              ? `<div class="mt-3 p-2 px-3 rounded-3 bg-primary-subtle small text-dark">
+                   <i class="bi bi-lightbulb-fill text-primary me-1"></i>
+                   <strong>Explanation:</strong> ${window.S2J.escapeHTML(item.explanation)}
+                 </div>`
+              : `<div class="mt-3 small text-muted-custom fst-italic">No explanation provided for this question.</div>`;
+
+            return `
+              <article class="border rounded-4 p-3 p-md-4 bg-white">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                  <div class="d-flex flex-wrap align-items-center gap-2">
+                    <span class="fw-bold small text-primary">Q${originalIndex}</span>
+                    <span class="skill-tag skill-tag-preferred">${window.S2J.escapeHTML(item.topic || 'General')}</span>
+                  </div>
+                  ${statusBadge}
+                </div>
+                <h3 class="h6 fw-bold mb-3">${window.S2J.escapeHTML(item.question)}</h3>
+                <div class="d-flex flex-column gap-2">${optionsHtml}</div>
+                ${explanationHtml}
+              </article>`;
+          })
+          .join('');
+      }
+
+      function renderHistory(historyList) {
+        const validEntries = Array.isArray(historyList) ? historyList.filter(isValidHistoryEntry) : [];
+        const section = document.getElementById('historySection');
+        const body = document.getElementById('attemptHistoryBody');
+        const badge = document.getElementById('historyCountBadge');
+
+        if (!validEntries.length) {
+          section.classList.add('d-none');
+          return;
+        }
+
+        section.classList.remove('d-none');
+        badge.textContent = String(validEntries.length);
+
+        body.innerHTML = validEntries
+          .map((entry, idx) => {
+            const pct = Math.min(100, Math.max(0, Math.round(entry.percentage)));
+            const badgeCls = window.S2J.getMatchBadgeClass(pct);
+            const isLatest = idx === 0 ? ' <span class="badge bg-primary-subtle text-primary border ms-1">Latest</span>' : '';
+            const modeText = entry.timedOut ? 'Auto (Timeout)' : 'Manual';
+            return `
+              <tr>
+                <td class="ps-4 text-muted-custom">${validEntries.length - idx}</td>
+                <td class="fw-semibold text-dark">${window.S2J.escapeHTML(entry.role)}${isLatest}</td>
+                <td><span class="match-badge ${badgeCls}">${pct}%</span></td>
+                <td>${Number(entry.correctCount) || 0} / ${entry.totalQuestions}</td>
+                <td class="text-muted-custom">${modeText}</td>
+                <td class="pe-4 text-muted-custom">${window.S2J.escapeHTML(formatTimestamp(entry.submittedAt))}</td>
+              </tr>`;
+          })
+          .join('');
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const rawLatest = window.S2J.getStoredJSON(window.S2J.STORAGE_KEYS.LATEST_RESULT, null);
+        const rawHistory = window.S2J.getStoredJSON(window.S2J.STORAGE_KEYS.TEST_HISTORY, []);
+
+        if (isValidResult(rawLatest)) {
+          latestResult = rawLatest;
+          document.getElementById('noResultsState').classList.add('d-none');
+          document.getElementById('resultsContent').classList.remove('d-none');
+
+          renderSummary(latestResult);
+          renderTopicChart(latestResult.topicBreakdown);
+          renderTopicsAndSuggestions(latestResult);
+          renderAnswerReview();
+        } else {
+          document.getElementById('resultsContent').classList.add('d-none');
+          document.getElementById('noResultsState').classList.remove('d-none');
+          if (rawLatest !== null) {
+            document.getElementById('noResultsMessage').textContent =
+              'Saved mock test data appeared incomplete or invalid, so no score was shown. Please take a new practice test.';
+          }
+        }
+
+        renderHistory(rawHistory);
+
+        // Answer review filter pills
+        document.getElementById('reviewFilterBar')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-review-filter]');
+          if (!btn) return;
+          activeReviewFilter = btn.getAttribute('data-review-filter') || 'all';
+          document.querySelectorAll('#reviewFilterBar .filter-pill').forEach((pill) => {
+            pill.classList.toggle('active', pill === btn);
+          });
+          renderAnswerReview();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

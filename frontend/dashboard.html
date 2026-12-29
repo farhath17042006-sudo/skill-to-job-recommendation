@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Skill2Job AI (Demo Mode)</title>
+  <meta
+    name="description"
+    content="Candidate dashboard showing separate job skill-overlap metrics, mock test readiness, top sample jobs, skill gaps, and recent activity."
+  />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons (CDN) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Shared Project Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       AUTHENTICATED APP SHELL (.app-shell reused consistently)
+       ===================================================================== -->
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside id="appSidebar" class="app-sidebar" aria-label="Application navigation">
+      <div class="sidebar-brand">
+        <a href="index.html" class="brand-link">
+          <img
+            src="assets/images/logo-mark.svg"
+            alt="Skill2Job AI Logo"
+            class="brand-logo-img"
+          />
+          <span>Skill2Job <span class="brand-badge">Demo</span></span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Workspace</div>
+        <a href="dashboard.html" class="sidebar-link">
+          <i class="bi bi-grid-1x2"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="recommendations.html" class="sidebar-link">
+          <i class="bi bi-briefcase"></i>
+          <span>Job Recommendations</span>
+        </a>
+        <a href="skill-gap.html" class="sidebar-link">
+          <i class="bi bi-bar-chart-steps"></i>
+          <span>Skill-Gap Analysis</span>
+        </a>
+
+        <div class="sidebar-section-label">Assessments</div>
+        <a href="mock-test.html" class="sidebar-link">
+          <i class="bi bi-stopwatch"></i>
+          <span>Mock Test</span>
+        </a>
+        <a href="results.html" class="sidebar-link">
+          <i class="bi bi-clipboard2-data"></i>
+          <span>Test Results</span>
+        </a>
+
+        <div class="sidebar-section-label">Account</div>
+        <a href="profile.html" class="sidebar-link">
+          <i class="bi bi-person-badge"></i>
+          <span>Candidate Profile</span>
+        </a>
+        <a href="index.html" class="sidebar-link">
+          <i class="bi bi-house-door"></i>
+          <span>Landing Page</span>
+        </a>
+        <button
+          type="button"
+          class="sidebar-link w-100 border-0 bg-transparent text-start"
+          data-action="logout"
+        >
+          <i class="bi bi-box-arrow-left text-danger"></i>
+          <span class="text-danger">Sign Out</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar User Mini-Card (populated by main.js) -->
+      <div class="sidebar-footer">
+        <div class="sidebar-user-card">
+          <span id="sidebarUserAvatar" class="user-avatar" aria-hidden="true">SK</span>
+          <div class="min-w-0">
+            <div id="sidebarUserName" class="fw-bold text-dark small text-truncate">Candidate</div>
+            <div id="sidebarUserRole" class="text-muted-custom text-truncate" style="font-size: 0.74rem;">
+              Python Developer
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="app-main">
+      <!-- Sticky Topbar -->
+      <header class="app-topbar">
+        <div class="d-flex align-items-center gap-3 min-w-0">
+          <button
+            type="button"
+            id="sidebarToggleBtn"
+            class="sidebar-toggle-btn"
+            aria-label="Open navigation menu"
+            aria-controls="appSidebar"
+            aria-expanded="false"
+          >
+            <i class="bi bi-list"></i>
+          </button>
+          <div class="min-w-0">
+            <h1 class="topbar-title text-truncate">Dashboard</h1>
+            <p class="topbar-subtitle">Overview of demo job overlaps, skill gaps, and mock test progress</p>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+          <span class="demo-pill d-none d-sm-inline-flex">
+            <i class="bi bi-flask"></i> Demo Data Only
+          </span>
+          <a href="profile.html" class="btn btn-outline-brand btn-sm">
+            <i class="bi bi-person-gear"></i>
+            <span class="d-none d-md-inline">Edit Profile</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content -->
+      <main class="app-content">
+        <!-- Demo Mode Transparency Banner -->
+        <div class="demo-banner mb-4" role="note">
+          <div class="d-flex align-items-start align-items-sm-center gap-2">
+            <i class="bi bi-info-circle-fill flex-shrink-0"></i>
+            <span>
+              <strong>Demo Mode Dashboard:</strong> Job match percentages are calculated locally from
+              <strong>sample job data</strong> using simple skill overlap (not live TF-IDF ML predictions).
+              <strong>Job Match Score</strong> and <strong>Mock Test Score</strong> are always shown separately.
+            </span>
+          </div>
+          <span class="demo-pill">
+            <i class="bi bi-layers"></i> Sample Overlap
+          </span>
+        </div>
+
+        <!-- Candidate Welcome Banner -->
+        <section class="dashboard-banner mb-4 animate-fade-up" aria-label="Candidate summary banner">
+          <div class="row align-items-center g-3 position-relative" style="z-index: 1;">
+            <div class="col-lg-8">
+              <div class="d-inline-flex align-items-center gap-2 mb-2 px-3 py-1 rounded-pill bg-white bg-opacity-10 small">
+                <i class="bi bi-stars text-warning"></i>
+                <span id="bannerTargetRole">Target Role: Python Developer</span>
+              </div>
+              <h2 id="bannerGreeting" class="h3 fw-bold mb-2">Welcome back!</h2>
+              <p id="bannerSummary" class="mb-0 small" style="color: #E2E8F0; max-width: 620px;">
+                Loading your candidate profile summary from local demo storage...
+              </p>
+            </div>
+            <div class="col-lg-4 d-flex flex-wrap justify-content-lg-end gap-2">
+              <a href="recommendations.html" class="btn btn-light text-primary fw-bold btn-sm">
+                <i class="bi bi-briefcase"></i> Explore Jobs
+              </a>
+              <a href="mock-test.html" class="btn btn-outline-light btn-sm">
+                <i class="bi bi-stopwatch"></i> Take Mock Test
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             1. FOUR SEPARATE KPI CARDS
+             Job Match Score and Mock Test Score are NEVER combined!
+             ================================================================= -->
+        <section class="mb-4" aria-label="Key dashboard metrics">
+          <div class="row g-3">
+            <!-- KPI 1: Job Match Score (Demo Skill Overlap Only) -->
+            <div class="col-sm-6 col-xl-3">
+              <article class="stat-card">
+                <div class="d-flex align-items-start justify-content-between gap-2">
+                  <div>
+                    <div class="stat-label">Job Match Score</div>
+                    <div id="kpiJobMatch" class="stat-value mt-1">—</div>
+                  </div>
+                  <span class="stat-icon stat-icon-blue">
+                    <i class="bi bi-bullseye"></i>
+                  </span>
+                </div>
+                <div class="d-flex align-items-center justify-content-between gap-2">
+                  <small id="kpiJobMatchMeta" class="text-muted-custom">Top sample role overlap</small>
+                  <span class="badge rounded-pill bg-primary-subtle text-primary" style="font-size: 0.68rem;">Demo Data</span>
+                </div>
+              </article>
+            </div>
+
+            <!-- KPI 2: Mock Test Score (Separate Assessment Metric) -->
+            <div class="col-sm-6 col-xl-3">
+              <article class="stat-card">
+                <div class="d-flex align-items-start justify-content-between gap-2">
+                  <div>
+                    <div class="stat-label">Mock Test Score</div>
+                    <div id="kpiMockScore" class="stat-value mt-1">—</div>
+                  </div>
+                  <span class="stat-icon stat-icon-purple">
+                    <i class="bi bi-ui-checks-grid"></i>
+                  </span>
+                </div>
+                <div class="d-flex align-items-center justify-content-between gap-2">
+                  <small id="kpiMockScoreMeta" class="text-muted-custom">No attempts yet</small>
+                  <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis" style="font-size: 0.68rem;">Separate</span>
+                </div>
+              </article>
+            </div>
+
+            <!-- KPI 3: Recommended Jobs -->
+            <div class="col-sm-6 col-xl-3">
+              <article class="stat-card">
+                <div class="d-flex align-items-start justify-content-between gap-2">
+                  <div>
+                    <div class="stat-label">Recommended Jobs</div>
+                    <div id="kpiJobsCount" class="stat-value mt-1">0</div>
+                  </div>
+                  <span class="stat-icon stat-icon-amber">
+                    <i class="bi bi-briefcase"></i>
+                  </span>
+                </div>
+                <div class="d-flex align-items-center justify-content-between gap-2">
+                  <small class="text-muted-custom">Sample roles analyzed</small>
+                  <a href="recommendations.html" class="small fw-semibold">View all</a>
+                </div>
+              </article>
+            </div>
+
+            <!-- KPI 4: Skills Matched (Target Role) -->
+            <div class="col-sm-6 col-xl-3">
+              <article class="stat-card">
+                <div class="d-flex align-items-start justify-content-between gap-2">
+                  <div>
+                    <div class="stat-label">Skills Matched</div>
+                    <div id="kpiSkillsMatched" class="stat-value mt-1">0 / 0</div>
+                  </div>
+                  <span class="stat-icon stat-icon-green">
+                    <i class="bi bi-patch-check"></i>
+                  </span>
+                </div>
+                <div class="d-flex align-items-center justify-content-between gap-2">
+                  <small id="kpiSkillsMeta" class="text-muted-custom">Target role requirements</small>
+                  <a href="skill-gap.html" class="small fw-semibold">Skill gap</a>
+                </div>
+              </article>
+            </div>
+          </div>
+          <p class="small text-muted-custom mt-2 mb-0">
+            <i class="bi bi-shield-check me-1 text-primary"></i>
+            Note: <strong>Job Match Score</strong> measures skill overlap against job requirements, while
+            <strong>Mock Test Score</strong> measures quiz accuracy. Per the project design, they are never averaged or combined.
+          </p>
+        </section>
+
+        <!-- =================================================================
+             2. CHART.JS ANALYTICS ROW (TWO SEPARATE CHARTS)
+             ================================================================= -->
+        <section class="row g-4 mb-4" aria-label="Visual analytics">
+          <!-- Chart 1: Skill Overlap Across Sample Jobs -->
+          <div class="col-lg-7">
+            <article class="surface-card h-100">
+              <div class="card-header-clean">
+                <div>
+                  <h2 class="h6 mb-0">Skill Overlap Across Sample Jobs</h2>
+                  <small class="text-muted-custom">Calculated locally from your profile skills (Demo Data)</small>
+                </div>
+                <span class="demo-pill">Not ML</span>
+              </div>
+              <div class="card-body-clean">
+                <div class="chart-box">
+                  <canvas id="jobMatchChart" aria-label="Bar chart of demo skill overlap across sample jobs" role="img"></canvas>
+                  <div id="jobMatchChartFallback" class="d-none text-center text-muted-custom small py-5"></div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Chart 2: Mock-Test Performance / Readiness -->
+          <div class="col-lg-5">
+            <article class="surface-card h-100">
+              <div class="card-header-clean">
+                <div>
+                  <h2 class="h6 mb-0">Mock-Test Performance</h2>
+                  <small class="text-muted-custom">Tracked separately from job matching</small>
+                </div>
+                <a href="results.html" class="small fw-semibold">Results</a>
+              </div>
+              <div class="card-body-clean">
+                <!-- Chart Canvas (shown when >= 1 local attempt exists) -->
+                <div id="mockChartWrapper" class="chart-box d-none">
+                  <canvas id="mockTestChart" aria-label="Line chart of local mock test attempt scores" role="img"></canvas>
+                </div>
+
+                <!-- Honest Empty State (shown before any mock test is taken) -->
+                <div id="mockTestEmptyState" class="empty-state py-4 h-100 d-flex flex-column align-items-center justify-content-center">
+                  <i class="bi bi-clipboard2-pulse mb-2"></i>
+                  <h3 class="h6 mb-1">No Mock Tests Taken Yet</h3>
+                  <p class="text-muted-custom small mb-3" style="max-width: 280px;">
+                    Take a role-based mock test to track real attempt scores here — no fake scores are shown.
+                  </p>
+                  <a href="mock-test.html" class="btn btn-soft-purple btn-sm">
+                    <i class="bi bi-play-circle"></i> Start Mock Test
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             3. MATCHED VS. MISSING SKILLS + RECENT ACTIVITIES
+             ================================================================= -->
+        <section class="row g-4 mb-4">
+          <!-- Matched & Missing Skills for Target Role -->
+          <div class="col-lg-7">
+            <article class="surface-card h-100">
+              <div class="card-header-clean">
+                <div>
+                  <h2 class="h6 mb-0">Skill Match Snapshot</h2>
+                  <small id="skillSnapshotSubtitle" class="text-muted-custom">Comparing your skills vs. target role</small>
+                </div>
+                <a href="skill-gap.html" class="btn btn-soft-primary btn-sm">
+                  Full Analysis
+                </a>
+              </div>
+              <div class="card-body-clean">
+                <!-- Progress Bar -->
+                <div class="d-flex justify-content-between small mb-2">
+                  <span class="text-muted-custom">Demo required-skill overlap</span>
+                  <strong id="skillSnapshotPercent">0%</strong>
+                </div>
+                <div class="progress progress-modern mb-4" role="progressbar" aria-label="Target role required skill overlap" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                  <div id="skillSnapshotBar" class="progress-bar" style="width: 0%;"></div>
+                </div>
+
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <h3 class="h6 text-success mb-2">
+                      <i class="bi bi-check-circle-fill me-1"></i>Matched Skills
+                    </h3>
+                    <div id="matchedSkillsList" class="d-flex flex-wrap gap-2"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <h3 class="h6 text-danger mb-2">
+                      <i class="bi bi-exclamation-circle-fill me-1"></i>Missing Skills
+                    </h3>
+                    <div id="missingSkillsList" class="d-flex flex-wrap gap-2"></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Recent Activities from localStorage -->
+          <div class="col-lg-5">
+            <article class="surface-card h-100">
+              <div class="card-header-clean">
+                <div>
+                  <h2 class="h6 mb-0">Recent Activity</h2>
+                  <small class="text-muted-custom">Saved locally in your browser</small>
+                </div>
+                <span class="badge rounded-pill bg-light text-secondary border" id="activityCountBadge">0</span>
+              </div>
+              <div class="card-body-clean">
+                <ul id="recentActivityList" class="activity-list"></ul>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             4. TOP RECOMMENDED JOBS (SAMPLE / DEMO DATA)
+             ================================================================= -->
+        <section aria-label="Top sample job recommendations">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <div>
+              <h2 class="h5 mb-0">Top Sample Job Matches</h2>
+              <small class="text-muted-custom">Ranked locally by demo skill overlap — not real ML recommendations</small>
+            </div>
+            <a href="recommendations.html" class="btn btn-outline-brand btn-sm">
+              View All Sample Jobs <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+
+          <div id="topJobsGrid" class="row g-3"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Chart.js 4.4 (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <!-- Shared API Layer & Utilities -->
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <!-- Stage 6: Dashboard Logic -->
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

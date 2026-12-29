@@ -1,0 +1,164 @@
+/* ==========================================================================
+   Skill2Job AI — Responsive Breakpoints & Accessibility (responsive.css)
+   --------------------------------------------------------------------------
+   Handles tablet, mobile, and reduced-motion rules so every page stays
+   clean, readable, and easy to tap on all screen sizes.
+   ========================================================================== */
+
+/* ---------- Large Tablets & Small Laptops (<= 1199.98px) ---------- */
+@media (max-width: 1199.98px) {
+  .app-content {
+    padding: 1.35rem;
+  }
+
+  .app-topbar {
+    padding: 0 1.35rem;
+  }
+
+  .auth-visual-panel {
+    padding: 2.25rem;
+  }
+}
+
+/* ---------- Tablets & Collapsible Sidebar (<= 991.98px) ---------- */
+@media (max-width: 991.98px) {
+  /* Hide sidebar off-canvas by default on tablet/mobile */
+  .app-sidebar {
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .app-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .app-main {
+    margin-left: 0;
+  }
+
+  .sidebar-toggle-btn {
+    display: inline-flex;
+  }
+
+  /* Stack split Auth page vertically */
+  .auth-page {
+    flex-direction: column;
+  }
+
+  .auth-visual-panel {
+    flex: none;
+    padding: 2rem 1.5rem;
+  }
+
+  .auth-form-panel {
+    flex: none;
+    padding: 2rem 1.25rem;
+  }
+
+  /* Landing hero adjustments */
+  .hero-section {
+    padding: 4rem 0 3.25rem;
+    text-align: center;
+  }
+
+  .hero-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-float-badge {
+    display: none;
+  }
+}
+
+/* ---------- Mobile Landscape & Large Phones (<= 767.98px) ---------- */
+@media (max-width: 767.98px) {
+  .app-topbar {
+    height: auto;
+    min-height: 64px;
+    padding: 0.75rem 1rem;
+    flex-wrap: wrap;
+  }
+
+  .topbar-subtitle {
+    display: none;
+  }
+
+  .app-content {
+    padding: 1rem;
+  }
+
+  .dashboard-banner {
+    padding: 1.35rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .card-header-clean,
+  .card-body-clean {
+    padding: 1.15rem;
+  }
+
+  .stat-value {
+    font-size: 1.55rem;
+  }
+
+  .chart-box {
+    height: 230px;
+  }
+
+  .demo-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .score-hero-circle {
+    width: 128px;
+    height: 128px;
+  }
+
+  .score-hero-circle .score-percent {
+    font-size: 1.9rem;
+  }
+}
+
+/* ---------- Small Phones (<= 575.98px) ---------- */
+@media (max-width: 575.98px) {
+  .auth-card {
+    padding: 1.5rem 1.25rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .btn-mobile-full {
+    width: 100%;
+  }
+
+  .s2j-toast-container {
+    right: 0.75rem;
+    top: 0.75rem;
+    width: calc(100% - 1.5rem);
+  }
+}
+
+/* ---------- Accessibility: Respect Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

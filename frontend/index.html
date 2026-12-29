@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skill2Job AI — Skill-to-Job Recommendation System</title>
+  <meta
+    name="description"
+    content="Discover suitable job roles by comparing your skills, education, and experience against job requirements, analyze skill gaps, and practice role-based mock tests."
+  />
+
+  <!-- Google Fonts: Plus Jakarta Sans (Headings) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons (CDN) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Shared Project Stylesheets (No Duplicated CSS) -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       1. STICKY RESPONSIVE NAVIGATION BAR
+       Uses Bootstrap collapse for mobile + .marketing-navbar from style.css
+       ===================================================================== -->
+  <nav class="navbar navbar-expand-lg marketing-navbar sticky-top" aria-label="Primary navigation">
+    <div class="container">
+      <!-- Brand Logo & Name -->
+      <a class="brand-link" href="index.html">
+        <img
+          src="assets/images/logo-mark.svg"
+          alt="Skill2Job AI Logo"
+          class="brand-logo-img"
+        />
+        <span>
+          Skill2Job <span class="brand-badge">Demo</span>
+        </span>
+      </a>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button
+        class="navbar-toggler border-0 shadow-none"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#landingNavbar"
+        aria-controls="landingNavbar"
+        aria-expanded="false"
+        aria-label="Toggle navigation menu"
+      >
+        <i class="bi bi-list fs-2 text-dark"></i>
+      </button>
+
+      <!-- Collapsible Nav Links & Auth Buttons -->
+      <div class="collapse navbar-collapse" id="landingNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link" href="#about">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#features">Features</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#how-it-works">How It Works</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="recommendations.html">Jobs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="mock-test.html">Mock Tests</a>
+          </li>
+        </ul>
+
+        <div class="d-flex flex-column flex-lg-row gap-2 pt-2 pt-lg-0">
+          <a href="login.html" class="btn btn-outline-brand btn-sm">
+            <i class="bi bi-box-arrow-in-right"></i>
+            Login
+          </a>
+          <a href="register.html" class="btn btn-brand btn-sm">
+            <i class="bi bi-person-plus"></i>
+            Register
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       2. HERO SECTION + INTERACTIVE DASHBOARD PREVIEW ILLUSTRATION
+       ===================================================================== -->
+  <header class="hero-section">
+    <div class="container">
+      <!-- Demo Mode Transparency Notice -->
+      <div class="demo-banner mb-4 animate-fade-up" role="note" aria-label="Demo mode transparency notice">
+        <div class="d-flex align-items-start align-items-sm-center gap-2">
+          <i class="bi bi-info-circle-fill fs-6 flex-shrink-0"></i>
+          <span>
+            <strong>Demo Frontend Mode:</strong> Sample jobs, skill overlap scores, and mock tests are shown for preview only.
+            Real <strong>TF-IDF &amp; Cosine Similarity</strong> predictions will connect via the Python Flask backend in a future stage.
+          </span>
+        </div>
+        <span class="demo-pill">
+          <i class="bi bi-flask"></i> Not Live ML
+        </span>
+      </div>
+
+      <div class="row align-items-center g-5">
+        <!-- Left Column: Hero Copy & CTAs -->
+        <div class="col-lg-6 animate-fade-up animate-delay-1">
+          <span class="section-eyebrow mb-3">
+            <i class="bi bi-stars"></i>
+            Skill-to-Job Recommendation System
+          </span>
+
+          <h1 class="hero-title mb-3">
+            Turn Your Skills Into the
+            <span class="text-gradient">Right Career Match</span>
+          </h1>
+
+          <p class="hero-subtitle mb-4">
+            Compare your technical skills, education, and experience against structured job roles.
+            Spot missing skills early and practice targeted, role-based mock tests — all in one
+            student-friendly career platform.
+          </p>
+
+          <!-- Primary & Secondary Actions -->
+          <div class="hero-actions d-flex flex-wrap gap-3 mb-4">
+            <a href="register.html" class="btn btn-brand btn-lg">
+              Create Candidate Profile
+              <i class="bi bi-arrow-right"></i>
+            </a>
+            <a href="login.html" class="btn btn-outline-brand btn-lg">
+              Login to Account
+            </a>
+            <a href="dashboard.html" class="btn btn-soft-purple btn-lg">
+              <i class="bi bi-grid-1x2"></i>
+              Preview Dashboard
+            </a>
+          </div>
+
+          <!-- Honest Scope Highlights (No fake stats or accuracy claims) -->
+          <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3 text-muted-custom small fw-medium">
+            <span class="d-inline-flex align-items-center gap-1">
+              <i class="bi bi-check-circle-fill text-success"></i>
+              Planned TF-IDF &amp; Cosine Similarity
+            </span>
+            <span class="d-inline-flex align-items-center gap-1">
+              <i class="bi bi-check-circle-fill text-primary"></i>
+              Skill-Gap Breakdown
+            </span>
+            <span class="d-inline-flex align-items-center gap-1">
+              <i class="bi bi-check-circle-fill" style="color: var(--secondary);"></i>
+              Role-Based Mock Tests
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Column: Premium Dashboard Preview Illustration -->
+        <div class="col-lg-6 animate-fade-up animate-delay-2">
+          <div class="position-relative px-lg-3">
+            <!-- Floating Top-Right Badge -->
+            <div class="hero-float-badge animate-float" style="top: -18px; right: 0;">
+              <span class="stat-icon stat-icon-green" style="width: 34px; height: 34px; font-size: 1rem;">
+                <i class="bi bi-patch-check-fill"></i>
+              </span>
+              <div>
+                <div class="lh-sm">Skill-Gap Ready</div>
+                <small class="text-muted-custom fw-normal">Matched vs. Missing</small>
+              </div>
+            </div>
+
+            <!-- Main Preview Card -->
+            <div class="hero-mockup-card" aria-label="Illustrative dashboard preview card">
+              <!-- Card Header -->
+              <div class="d-flex align-items-center justify-content-between gap-2 pb-3 mb-3 border-bottom">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="user-avatar" aria-hidden="true">SC</span>
+                  <div>
+                    <div class="fw-bold text-dark small">Sample Candidate Preview</div>
+                    <div class="text-muted-custom" style="font-size: 0.75rem;">
+                      Target Track: Python Developer
+                    </div>
+                  </div>
+                </div>
+                <span class="demo-pill">
+                  <i class="bi bi-eye"></i> Sample UI
+                </span>
+              </div>
+
+              <!-- Illustrative Job Match Block -->
+              <div class="p-3 rounded-3 bg-brand-soft border mb-3">
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="company-monogram" style="width: 40px; height: 40px; font-size: 0.85rem;">PD</span>
+                    <div>
+                      <div class="fw-bold text-dark small">Python Developer</div>
+                      <div class="text-muted-custom" style="font-size: 0.74rem;">Illustrative Role Card</div>
+                    </div>
+                  </div>
+                  <span class="match-badge match-medium">
+                    <i class="bi bi-layers"></i> Sample Overlap
+                  </span>
+                </div>
+
+                <div class="d-flex justify-content-between small mb-1">
+                  <span class="text-muted-custom">Required Skill Overlap (Demo)</span>
+                  <span class="fw-bold text-dark">4 of 6 skills</span>
+                </div>
+                <div class="progress progress-modern mb-3" role="progressbar" aria-label="Illustrative 4 of 6 skills overlap" aria-valuenow="67" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress-bar" style="width: 67%;"></div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-1">
+                  <span class="skill-tag skill-tag-matched"><i class="bi bi-check2"></i> Python</span>
+                  <span class="skill-tag skill-tag-matched"><i class="bi bi-check2"></i> SQL</span>
+                  <span class="skill-tag skill-tag-matched"><i class="bi bi-check2"></i> Git</span>
+                  <span class="skill-tag skill-tag-matched"><i class="bi bi-check2"></i> OOP</span>
+                  <span class="skill-tag skill-tag-missing"><i class="bi bi-plus"></i> Flask</span>
+                  <span class="skill-tag skill-tag-missing"><i class="bi bi-plus"></i> REST API</span>
+                </div>
+              </div>
+
+              <!-- Separate Mock Test Metric Row (Per README requirement) -->
+              <div class="row g-2">
+                <div class="col-6">
+                  <div class="p-3 rounded-3 border bg-white h-100">
+                    <div class="text-muted-custom mb-1" style="font-size: 0.73rem;">
+                      <i class="bi bi-briefcase me-1 text-primary"></i> Job Match Scope
+                    </div>
+                    <div class="fw-bold text-dark small">TF-IDF Similarity</div>
+                    <div class="text-muted-custom" style="font-size: 0.71rem;">Backend integration planned</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="p-3 rounded-3 border bg-white h-100">
+                    <div class="text-muted-custom mb-1" style="font-size: 0.73rem;">
+                      <i class="bi bi-ui-checks-grid me-1" style="color: var(--secondary);"></i> Mock Test Score
+                    </div>
+                    <div class="fw-bold text-dark small">Tracked Separately</div>
+                    <div class="text-muted-custom" style="font-size: 0.71rem;">Topic-wise practice review</div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="text-muted-custom text-center mb-0 mt-3" style="font-size: 0.72rem;">
+                Illustrative interface preview only — not generated by a live ML model.
+              </p>
+            </div>
+
+            <!-- Floating Bottom-Left Badge -->
+            <div class="hero-float-badge" style="bottom: -16px; left: 0;">
+              <span class="stat-icon stat-icon-purple" style="width: 34px; height: 34px; font-size: 1rem;">
+                <i class="bi bi-mortarboard-fill"></i>
+              </span>
+              <div>
+                <div class="lh-sm">Built for Learning</div>
+                <small class="text-muted-custom fw-normal">HTML • CSS • JS • Flask</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         3. PROJECT INTRODUCTION — PROBLEM VS. PROPOSED SOLUTION (#about)
+         Grounded directly in the team's README.md
+         ===================================================================== -->
+    <section id="about" class="py-5 bg-white border-top border-bottom">
+      <div class="container py-lg-4">
+        <div class="text-center mx-auto mb-5" style="max-width: 680px;">
+          <span class="section-eyebrow mb-3">
+            <i class="bi bi-lightbulb"></i>
+            Project Introduction
+          </span>
+          <h2 class="display-6 fw-bold mb-3">Why We Built Skill2Job</h2>
+          <p class="text-muted-custom mb-0">
+            Job hunting often forces students to manually read long job descriptions and guess
+            whether their skills fit. Our collaborative team project automates skill comparison
+            and adds structured mock-test practice to guide preparation.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Existing / Traditional System -->
+          <div class="col-md-6">
+            <article class="surface-card h-100 p-4">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <span class="stat-icon stat-icon-amber">
+                  <i class="bi bi-exclamation-diamond"></i>
+                </span>
+                <div>
+                  <h3 class="h5 mb-0">Traditional Job Search</h3>
+                  <small class="text-muted-custom">Manual, keyword-only browsing</small>
+                </div>
+              </div>
+              <ul class="list-unstyled d-flex flex-column gap-3 mb-0 text-muted-custom">
+                <li class="d-flex gap-2">
+                  <i class="bi bi-dash-circle text-warning mt-1 flex-shrink-0"></i>
+                  <span>Searches rely mainly on job titles, keywords, or locations rather than full skill profiles.</span>
+                </li>
+                <li class="d-flex gap-2">
+                  <i class="bi bi-dash-circle text-warning mt-1 flex-shrink-0"></i>
+                  <span>Candidates manually read job descriptions to compare their skills one by one.</span>
+                </li>
+                <li class="d-flex gap-2">
+                  <i class="bi bi-dash-circle text-warning mt-1 flex-shrink-0"></i>
+                  <span>Missing skills and weak assessment topics are rarely identified clearly.</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Proposed Skill-to-Job System -->
+          <div class="col-md-6">
+            <article class="surface-card h-100 p-4" style="border-color: var(--primary-light); background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFF 100%);">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <span class="stat-icon stat-icon-blue">
+                  <i class="bi bi-cpu"></i>
+                </span>
+                <div>
+                  <h3 class="h5 mb-0">Proposed Skill-to-Job System</h3>
+                  <small class="text-muted-custom">Skill-first matching &amp; guided practice</small>
+                </div>
+              </div>
+              <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+                <li class="d-flex gap-2">
+                  <i class="bi bi-check-circle-fill text-success mt-1 flex-shrink-0"></i>
+                  <span>Compares candidate skills, education, and experience against structured job listings.</span>
+                </li>
+                <li class="d-flex gap-2">
+                  <i class="bi bi-check-circle-fill text-success mt-1 flex-shrink-0"></i>
+                  <span>Ranks suitable job roles and clearly highlights <strong>matched</strong> vs. <strong>missing</strong> skills.</span>
+                </li>
+                <li class="d-flex gap-2">
+                  <i class="bi bi-check-circle-fill text-success mt-1 flex-shrink-0"></i>
+                  <span>Separates <strong>job-matching scores</strong> from <strong>mock-test scores</strong> because they measure different things.</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. CORE FEATURES SECTION (#features)
+         All 6 cards link to their corresponding frontend pages
+         ===================================================================== -->
+    <section id="features" class="py-5">
+      <div class="container py-lg-4">
+        <div class="text-center mx-auto mb-5" style="max-width: 680px;">
+          <span class="section-eyebrow mb-3">
+            <i class="bi bi-grid"></i>
+            Core Features
+          </span>
+          <h2 class="display-6 fw-bold mb-3">Everything You Need in One Workflow</h2>
+          <p class="text-muted-custom mb-0">
+            Explore every module planned for the frontend interface. Each screen is designed to
+            connect smoothly to the future Python Flask backend via <code>js/api.js</code>.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Feature 1 -->
+          <div class="col-md-6 col-lg-4">
+            <article class="surface-card surface-card-hover h-100 p-4 d-flex flex-column">
+              <span class="stat-icon stat-icon-blue mb-3">
+                <i class="bi bi-person-badge"></i>
+              </span>
+              <h3 class="h5 mb-2">Candidate Profile</h3>
+              <p class="text-muted-custom small flex-grow-1">
+                Capture your education, college, technical &amp; soft skills, certifications,
+                and academic or work experience in an editable profile.
+              </p>
+              <a href="profile.html" class="fw-semibold small d-inline-flex align-items-center gap-1 mt-2">
+                Open Profile <i class="bi bi-arrow-right"></i>
+              </a>
+            </article>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="col-md-6 col-lg-4">
+            <article class="surface-card surface-card-hover h-100 p-4 d-flex flex-column">
+              <span class="stat-icon stat-icon-purple mb-3">
+                <i class="bi bi-briefcase"></i>
+              </span>
+              <h3 class="h5 mb-2">Job Recommendations</h3>
+              <p class="text-muted-custom small flex-grow-1">
+                Browse ranked roles with search and category filters, required vs. matched skills,
+                and job details aligned to the team’s dataset schema.
+              </p>
+              <a href="recommendations.html" class="fw-semibold small d-inline-flex align-items-center gap-1 mt-2">
+                Explore Jobs <i class="bi bi-arrow-right"></i>
+              </a>
+            </article>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="col-md-6 col-lg-4">
+            <article class="surface-card surface-card-hover h-100 p-4 d-flex flex-column">
+              <span class="stat-icon stat-icon-green mb-3">
+                <i class="bi bi-bar-chart-steps"></i>
+              </span>
+              <h3 class="h5 mb-2">Skill-Gap Analysis</h3>
+              <p class="text-muted-custom small flex-grow-1">
+                Select any target job role to compare existing vs. missing skills, visualize
+                progress, and review practical learning suggestions.
+              </p>
+              <a href="skill-gap.html" class="fw-semibold small d-inline-flex align-items-center gap-1 mt-2">
+                Analyze Gaps <i class="bi bi-arrow-right"></i>
+              </a>
+            </article>
+          </div>
+
+          <!-- Feature 4 -->
+          <div class="col-md-6 col-lg-4">
+            <article class="surface-card surface-card-hover h-100 p-4 d-flex flex-column">
+              <span class="stat-icon stat-icon-amber mb-3">
+                <i class="bi bi-stopwatch"></i>
+              </span>
+              <h3 class="h5 mb-2">Role-Based Mock Tests</h3>
+              <p class="text-muted-custom small flex-grow-1">
+                Choose a track like Python Developer, Data Analyst, or Web Developer and solve
+                timed multiple-choice questions with next/previous navigation.
+              </p>
+              <a href="mock-test.html" class="fw-semibold small d-inline-flex align-items-center gap-1 mt-2">
+                Take a Test <i class="bi bi-arrow-right"></i>
+              </a>
+            </article>
+          </div>
+
+          <!-- Feature 5 -->
+          <div class="col-md-6 col-lg-4">
+            <article class="surface-card surface-card-hover h-100 p-4 d-flex flex-column">
+              <span class="stat-icon stat-icon-rose mb-3">
+                <i class="bi bi-clipboard2-data"></i>
+              </span>
+              <h3 class="h5 mb-2">Mock Test Results</h3>
+              <p class="text-muted-custom small flex-grow-1">
+                Review correct and incorrect answers, strong vs. weak topics, improvement tips,
+                and retake tests to track your learning progress over time.
+              </p>
+              <a href="results.html" class="fw-semibold small d-inline-flex align-items-center gap-1 mt-2">
+                View Results <i class="bi bi-arrow-right"></i>
+              </a>
+            </article>
+          </div>
+
+          <!-- Feature 6 -->
+          <div class="col-md-6 col-lg-4">
+            <article class="surface-card surface-card-hover h-100 p-4 d-flex flex-column">
+              <span class="stat-icon stat-icon-blue mb-3">
+                <i class="bi bi-speedometer2"></i>
+              </span>
+              <h3 class="h5 mb-2">Unified Dashboard</h3>
+              <p class="text-muted-custom small flex-grow-1">
+                See your profile summary, matched skills, missing skills, mock-test history,
+                charts, and recent activities in one clean workspace.
+              </p>
+              <a href="dashboard.html" class="fw-semibold small d-inline-flex align-items-center gap-1 mt-2">
+                Open Dashboard <i class="bi bi-arrow-right"></i>
+              </a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. HOW IT WORKS — 4-STEP WORKFLOW (#how-it-works)
+         ===================================================================== -->
+    <section id="how-it-works" class="py-5 bg-white border-top border-bottom">
+      <div class="container py-lg-4">
+        <div class="text-center mx-auto mb-5" style="max-width: 680px;">
+          <span class="section-eyebrow mb-3">
+            <i class="bi bi-diagram-3"></i>
+            How It Works
+          </span>
+          <h2 class="display-6 fw-bold mb-3">From Profile to Preparation in 4 Steps</h2>
+          <p class="text-muted-custom mb-0">
+            The frontend runs with clearly labeled sample data today and is structured to plug
+            directly into the team’s TF-IDF &amp; Cosine Similarity backend later.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="surface-card h-100 p-4 text-center">
+              <div class="user-avatar mx-auto mb-3" style="width: 48px; height: 48px; font-size: 1.05rem;">01</div>
+              <h3 class="h6 mb-2">Register &amp; Build Profile</h3>
+              <p class="text-muted-custom small mb-0">
+                Add your education, college, technical &amp; soft skills, certifications, and projects.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="surface-card h-100 p-4 text-center">
+              <div class="user-avatar mx-auto mb-3" style="width: 48px; height: 48px; font-size: 1.05rem;">02</div>
+              <h3 class="h6 mb-2">Match Against Jobs</h3>
+              <p class="text-muted-custom small mb-0">
+                Demo mode checks skill overlap locally. Future Flask ML applies TF-IDF &amp; Cosine Similarity.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="surface-card h-100 p-4 text-center">
+              <div class="user-avatar mx-auto mb-3" style="width: 48px; height: 48px; font-size: 1.05rem;">03</div>
+              <h3 class="h6 mb-2">Review Skill Gaps</h3>
+              <p class="text-muted-custom small mb-0">
+                Identify missing skills required by your target role with clear study suggestions.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="surface-card h-100 p-4 text-center">
+              <div class="user-avatar mx-auto mb-3" style="width: 48px; height: 48px; font-size: 1.05rem;">04</div>
+              <h3 class="h6 mb-2">Practice Mock Tests</h3>
+              <p class="text-muted-custom small mb-0">
+                Attempt role-based MCQs, check topic-wise results, and retake to improve.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Planned Technical Stack Strip -->
+        <div class="surface-card mt-5 p-4 bg-brand-soft border-0">
+          <div class="row align-items-center g-3">
+            <div class="col-lg-4">
+              <h3 class="h6 mb-1">Planned Full-Stack Architecture</h3>
+              <p class="text-muted-custom small mb-0">
+                Clean separation between frontend UI, Flask API, and ML engine.
+              </p>
+            </div>
+            <div class="col-lg-8">
+              <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+                <span class="skill-tag skill-tag-primary"><i class="bi bi-filetype-html"></i> HTML5 / CSS3 / JS</span>
+                <span class="skill-tag skill-tag-primary"><i class="bi bi-bootstrap"></i> Bootstrap 5</span>
+                <span class="skill-tag skill-tag-preferred"><i class="bi bi-server"></i> Python Flask (Planned)</span>
+                <span class="skill-tag skill-tag-preferred"><i class="bi bi-cpu"></i> TF-IDF &amp; Cosine Similarity (Planned)</span>
+                <span class="skill-tag"><i class="bi bi-database"></i> SQLite / MySQL (Planned)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. SAMPLE TRACKS + FINAL CALL TO ACTION
+         ===================================================================== -->
+    <section class="py-5">
+      <div class="container py-lg-3">
+        <!-- Example Career Tracks from README -->
+        <div class="row g-3 mb-5">
+          <div class="col-12">
+            <h2 class="h4 fw-bold text-center mb-1">Example Mock-Test &amp; Role Tracks</h2>
+            <p class="text-muted-custom text-center small mb-3">
+              Referenced directly from our project documentation for role-based practice.
+            </p>
+          </div>
+          <div class="col-md-4">
+            <a href="mock-test.html" class="surface-card surface-card-hover p-3 d-flex align-items-center gap-3 text-decoration-none">
+              <span class="stat-icon stat-icon-blue"><i class="bi bi-terminal"></i></span>
+              <div>
+                <div class="fw-bold text-dark">Python Developer</div>
+                <small class="text-muted-custom">Python • OOP • SQL • DSA</small>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-4">
+            <a href="mock-test.html" class="surface-card surface-card-hover p-3 d-flex align-items-center gap-3 text-decoration-none">
+              <span class="stat-icon stat-icon-purple"><i class="bi bi-graph-up-arrow"></i></span>
+              <div>
+                <div class="fw-bold text-dark">Data Analyst</div>
+                <small class="text-muted-custom">Python • SQL • Excel • Statistics</small>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-4">
+            <a href="mock-test.html" class="surface-card surface-card-hover p-3 d-flex align-items-center gap-3 text-decoration-none">
+              <span class="stat-icon stat-icon-green"><i class="bi bi-code-slash"></i></span>
+              <div>
+                <div class="fw-bold text-dark">Web Developer</div>
+                <small class="text-muted-custom">HTML • CSS • JavaScript</small>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Dark Gradient CTA Banner -->
+        <div class="dashboard-banner text-center py-5 px-4">
+          <div class="position-relative" style="z-index: 1; max-width: 620px; margin: 0 auto;">
+            <span class="demo-pill mb-3">
+              <i class="bi bi-shield-check"></i> Free Student Demo Workspace
+            </span>
+            <h2 class="display-6 fw-bold mb-3">Ready to Map Your Skills?</h2>
+            <p class="mb-4" style="color: #E2E8F0;">
+              Create a demo account saved locally in your browser, explore job matches,
+              identify missing skills, and test your knowledge by role.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+              <a href="register.html" class="btn btn-light text-primary fw-bold btn-lg">
+                <i class="bi bi-person-plus"></i>
+                Register Now
+              </a>
+              <a href="login.html" class="btn btn-outline-light btn-lg">
+                <i class="bi bi-box-arrow-in-right"></i>
+                Login
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       7. PROFESSIONAL FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <!-- Brand Summary -->
+        <div class="col-lg-4">
+          <a class="brand-link text-white mb-3" href="index.html">
+            <img src="assets/images/logo-mark.svg" alt="Skill2Job AI Logo" class="brand-logo-img" />
+            <span class="text-white">Skill2Job AI</span>
+          </a>
+          <p class="small mb-3" style="color: #94A3B8; max-width: 320px;">
+            Skill-to-Job Recommendation System — a collaborative student team project helping
+            candidates match skills to job roles, close skill gaps, and practice mock tests.
+          </p>
+          <span class="demo-pill">
+            <i class="bi bi-info-circle"></i> Demo Mode • Sample Data Only
+          </span>
+        </div>
+
+        <!-- Platform Links -->
+        <div class="col-6 col-lg-3">
+          <h6>Platform</h6>
+          <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="recommendations.html">Job Recommendations</a></li>
+            <li><a href="skill-gap.html">Skill-Gap Analysis</a></li>
+            <li><a href="mock-test.html">Mock Tests</a></li>
+            <li><a href="results.html">Test Results</a></li>
+          </ul>
+        </div>
+
+        <!-- Account Links -->
+        <div class="col-6 col-lg-2">
+          <h6>Account</h6>
+          <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="profile.html">Candidate Profile</a></li>
+          </ul>
+        </div>
+
+        <!-- Project Info -->
+        <div class="col-lg-3">
+          <h6>Project Roadmap</h6>
+          <ul class="list-unstyled d-flex flex-column gap-2 mb-0 small" style="color: #94A3B8;">
+            <li><i class="bi bi-check2-circle text-success me-1"></i> Frontend UI (In Progress)</li>
+            <li><i class="bi bi-hourglass-split text-warning me-1"></i> Flask Backend API (Planned)</li>
+            <li><i class="bi bi-hourglass-split text-warning me-1"></i> TF-IDF &amp; Cosine Similarity (Planned)</li>
+            <li class="pt-1">
+              <a
+                href="https://github.com/farhath17042006-sudo/skill-to-job-recommendation"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="d-inline-flex align-items-center gap-1"
+              >
+                <i class="bi bi-github"></i> GitHub Repository
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="footer-divider" />
+
+      <div class="d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2 pt-2 small" style="color: #94A3B8;">
+        <span>&copy; <span data-current-year>2026</span> Skill-to-Job Recommendation System Team.</span>
+        <span>Built with HTML5, CSS3, Bootstrap 5 &amp; Vanilla JavaScript.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle (for mobile navbar toggle) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Shared Frontend Utilities (active nav, scroll navbar, footer year, toasts) -->
+  <script src="js/main.js"></script>
+</body>
+</html>
